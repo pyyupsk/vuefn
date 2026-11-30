@@ -74,12 +74,16 @@ const code = route.useLoaderData();
         >
           <span
             class="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground"
-            ><i class="size-1.5 rounded-full bg-brand-500" />{{ VERSION }}</span
           >
+            <i class="size-1.5 rounded-full bg-brand-500" />
+            {{ VERSION }}
+          </span>
           TanStack Start for Vue on Cloudflare →
         </Link>
         <h1 id="hero-h" class="mt-8 text-display font-semibold tracking-display">
-          One .vue file<br /><span class="text-muted-foreground">per route.</span>
+          One .vue file
+          <br />
+          <span class="text-muted-foreground">per route.</span>
         </h1>
         <p class="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
           The loader, the server functions and the page live in one file. vuefn turns it into a
@@ -87,9 +91,9 @@ const code = route.useLoaderData();
         </p>
         <div class="mt-9 flex flex-wrap justify-center gap-3">
           <LinkButton to="/docs/$slug" :params="{ slug: 'quick-start' }">Get started</LinkButton>
-          <LinkButton variant="secondary" to="/docs/$slug" :params="{ slug: FIRST_PAGE }"
-            >Read the docs</LinkButton
-          >
+          <LinkButton variant="secondary" to="/docs/$slug" :params="{ slug: FIRST_PAGE }">
+            Read the docs
+          </LinkButton>
         </div>
         <InstallBox class="mx-auto mt-8 w-full text-left" />
       </div>
@@ -109,8 +113,9 @@ const code = route.useLoaderData();
           balance
           class="max-w-3xl"
           lede="vuefn moves the route block into a route file before Start reads the folder. Start then splits the code between the Worker and the browser, as it does for any route."
-          >You write one file. TanStack Start gets a normal route.</SectionHeading
         >
+          You write one file. TanStack Start gets a normal route.
+        </SectionHeading>
         <FileFlow class="mt-12" />
       </Container>
     </section>

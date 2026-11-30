@@ -22,8 +22,9 @@ defineProps<{ current: string }>();
                 : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
             "
             :aria-current="page.slug === current ? 'page' : undefined"
-            >{{ page.title }}</Link
           >
+            {{ page.title }}
+          </Link>
         </li>
       </ul>
     </section>

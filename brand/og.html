@@ -121,11 +121,23 @@
   <body>
     <div class="left">
       <img class="logo" src="vuefn-horizontal.svg" alt="vuefn" />
-      <h1>One .vue file<br /><span>per route.</span></h1>
-      <p><i></i>TanStack Start for Vue on Cloudflare Workers</p>
+      <h1>
+        One .vue file
+        <br />
+        <span>per route.</span>
+      </h1>
+      <p>
+        <i></i>
+        TanStack Start for Vue on Cloudflare Workers
+      </p>
     </div>
     <div class="card">
-      <div class="bar"><i></i><i></i><i></i><span>pages/posts/$id.vue</span></div>
+      <div class="bar">
+        <i></i>
+        <i></i>
+        <i></i>
+        <span>pages/posts/$id.vue</span>
+      </div>
       <pre><span class="l">&lt;<span class="t">script</span> lang=<span class="s">"ts"</span>&gt;</span><span class="l w"><span class="k">export const</span> getPost =</span><span class="l w">  <span class="f">createServerFn</span>()</span><span class="l w">  .<span class="f">handler</span>(<span class="f">readPost</span>)</span><span class="l"> </span><span class="l w"><span class="k">export const</span> route =</span><span class="l w">  <span class="f">defineRoute</span>({ loader })</span><span class="l">&lt;/<span class="t">script</span>&gt;</span><span class="l"> </span><span class="l b">&lt;<span class="t">script</span> setup&gt;</span><span class="l b"><span class="k">const</span> post = route</span><span class="l b">  .<span class="f">useLoaderData</span>()</span><span class="l b">&lt;/<span class="t">script</span>&gt;</span></pre>
     </div>
   </body>

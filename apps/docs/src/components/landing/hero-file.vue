@@ -109,8 +109,10 @@ async function onKey(event: KeyboardEvent) {
       <span
         class="absolute left-1/2 hidden h-6 w-2/5 max-w-md -translate-x-1/2 items-center justify-center gap-1.5 rounded-md border border-ide-border bg-ide-input text-xs text-ide-muted sm:flex"
         aria-hidden="true"
-        ><Codicon size="sm" name="search" />vuefn</span
       >
+        <Codicon size="sm" name="search" />
+        vuefn
+      </span>
     </div>
 
     <div class="flex">
@@ -128,14 +130,15 @@ async function onKey(event: KeyboardEvent) {
                 ? 'border-ide-accent text-ide-active'
                 : 'border-transparent text-ide-icon'
             "
-            ><Codicon size="lg" :name="icon"
-          /></span>
+          >
+            <Codicon size="lg" :name="icon" />
+          </span>
         </span>
         <span class="flex flex-col text-ide-icon">
           <span class="grid size-12 place-items-center"><Codicon size="lg" name="account" /></span>
-          <span class="grid size-12 place-items-center"
-            ><Codicon size="lg" name="settings-gear"
-          /></span>
+          <span class="grid size-12 place-items-center">
+            <Codicon size="lg" name="settings-gear" />
+          </span>
         </span>
       </div>
 
@@ -144,10 +147,12 @@ async function onKey(event: KeyboardEvent) {
         aria-hidden="true"
       >
         <p class="flex h-9 items-center justify-between pr-2 pl-5 text-ide-label">
-          EXPLORER<Codicon name="ellipsis" />
+          EXPLORER
+          <Codicon name="ellipsis" />
         </p>
         <p class="flex h-5.5 items-center gap-0.5 pl-0.5 text-ide-label font-bold">
-          <Codicon name="chevron-down" />VUEFN
+          <Codicon name="chevron-down" />
+          VUEFN
         </p>
         <div
           v-for="row in TREE"
@@ -198,8 +203,9 @@ async function onKey(event: KeyboardEvent) {
               <span
                 class="rounded"
                 :class="index === active ? '' : 'opacity-0 group-hover:opacity-100'"
-                ><Codicon name="close"
-              /></span>
+              >
+                <Codicon name="close" />
+              </span>
             </button>
           </div>
           <span
@@ -216,9 +222,11 @@ async function onKey(event: KeyboardEvent) {
           aria-hidden="true"
         >
           <template v-for="part in file?.folder.split('/')" :key="part">
-            {{ part }}<Codicon name="chevron-right" />
+            {{ part }}
+            <Codicon name="chevron-right" />
           </template>
-          <FileIcon :name="file?.name ?? ''" class="mr-1" />{{ file?.name }}
+          <FileIcon :name="file?.name ?? ''" class="mr-1" />
+          {{ file?.name }}
         </p>
 
         <div class="flex min-h-0">
@@ -247,31 +255,43 @@ async function onKey(event: KeyboardEvent) {
       <span
         class="flex min-h-6 items-center self-stretch bg-ide-accent px-2.5 text-ide-bright"
         aria-hidden="true"
-        ><Codicon name="remote"
-      /></span>
-      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
-        ><Codicon size="sm" name="source-control" />main</span
       >
-      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
-        ><Codicon size="sm" name="error" />0<Codicon size="sm" name="warning" class="ml-1" />0</span
-      >
+        <Codicon name="remote" />
+      </span>
+      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true">
+        <Codicon size="sm" name="source-control" />
+        main
+      </span>
+      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true">
+        <Codicon size="sm" name="error" />
+        0
+        <Codicon size="sm" name="warning" class="ml-1" />
+        0
+      </span>
       <span class="min-w-0 flex-1 py-1 sm:truncate" aria-live="polite">{{ readout }}</span>
       <span class="hidden gap-3 xl:flex" aria-hidden="true">
-        <span>Ln {{ cursor }}, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span>LF</span
-        ><span>{{ language }}</span>
+        <span>Ln {{ cursor }}, Col 1</span>
+        <span>Spaces: 2</span>
+        <span>UTF-8</span>
+        <span>LF</span>
+        <span>{{ language }}</span>
       </span>
       <span class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5"
-          ><i class="size-2 rounded-full bg-worker" />Worker</span
-        >
-        <span class="inline-flex items-center gap-1.5"
-          ><i class="size-2 rounded-full bg-browser" />Browser</span
-        >
-        <span class="inline-flex items-center gap-1.5"
-          ><i class="flex size-2 overflow-hidden rounded-full"
-            ><i class="w-1/2 bg-worker" /><i class="w-1/2 bg-browser" /></i
-          >Both</span
-        >
+        <span class="inline-flex items-center gap-1.5">
+          <i class="size-2 rounded-full bg-worker" />
+          Worker
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <i class="size-2 rounded-full bg-browser" />
+          Browser
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <i class="flex size-2 overflow-hidden rounded-full">
+            <i class="w-1/2 bg-worker" />
+            <i class="w-1/2 bg-browser" />
+          </i>
+          Both
+        </span>
       </span>
       <Codicon size="sm" name="bell" class="hidden sm:block" />
     </figcaption>

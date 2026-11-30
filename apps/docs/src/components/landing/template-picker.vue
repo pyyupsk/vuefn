@@ -21,8 +21,9 @@ function command(name: string) {
     <SectionHeading
       id="templates-h"
       lede="The CLI asks which one you want and can install the dependencies for you."
-      >Start from a template</SectionHeading
     >
+      Start from a template
+    </SectionHeading>
     <PmSwitch class="mt-6" />
     <ul class="mt-12 grid gap-4 lg:grid-cols-3">
       <Card
@@ -46,8 +47,9 @@ function command(name: string) {
             <code
               class="truncate font-mono"
               :class="main ? 'font-medium' : 'text-muted-foreground'"
-              >{{ path }}</code
             >
+              {{ path }}
+            </code>
             <span class="ml-auto text-xs text-muted-foreground">{{ why }}</span>
           </li>
         </ul>
@@ -57,8 +59,9 @@ function command(name: string) {
         />
         <code
           class="mt-auto block overflow-x-auto rounded-lg bg-muted px-3 py-2 font-mono text-xs whitespace-nowrap"
-          >{{ command(template.name) }}</code
         >
+          {{ command(template.name) }}
+        </code>
       </Card>
     </ul>
   </div>

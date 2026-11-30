@@ -135,8 +135,9 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onOutside));
             v-else-if="item.mark"
             class="mt-0.5 flex size-4 flex-none items-center justify-center font-mono text-tag font-bold"
             aria-hidden="true"
-            >{{ item.mark }}</span
           >
+            {{ item.mark }}
+          </span>
           <Codicon v-else-if="item.icon" :name="item.icon" class="mt-0.5" />
           <span>
             <span class="block text-sm font-medium">{{ item.label }}</span>

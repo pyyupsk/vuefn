@@ -123,8 +123,9 @@ async function onArticleClick(event: MouseEvent) {
     <main id="main" class="min-w-0 py-8 lg:py-10">
       <div class="mx-auto max-w-3xl" data-pagefind-body>
         <p class="text-sm text-muted-foreground" data-pagefind-ignore>
-          {{ page.group }}<span class="mx-1.5" aria-hidden="true">›</span
-          ><span class="text-foreground">{{ page.title }}</span>
+          <span>{{ page.group }}</span>
+          <span class="mx-1.5" aria-hidden="true">›</span>
+          <span class="text-foreground">{{ page.title }}</span>
         </p>
         <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
           <h1 class="text-4xl font-semibold tracking-tight">{{ page.title }}</h1>
@@ -136,16 +137,18 @@ async function onArticleClick(event: MouseEvent) {
               :params="{ slug: around.prev.slug }"
               class="grid size-8 place-items-center rounded-lg border border-border bg-card transition-colors hover:bg-accent"
               :aria-label="`Previous: ${around.prev.title}`"
-              >‹</Link
             >
+              ‹
+            </Link>
             <Link
               v-if="around.next"
               to="/docs/$slug"
               :params="{ slug: around.next.slug }"
               class="grid size-8 place-items-center rounded-lg border border-border bg-card transition-colors hover:bg-accent"
               :aria-label="`Next: ${around.next.title}`"
-              >›</Link
             >
+              ›
+            </Link>
           </div>
         </div>
         <p class="mt-3 text-lg text-muted-foreground">{{ page.description }}</p>

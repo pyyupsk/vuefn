@@ -54,8 +54,9 @@ import { Body, HeadContent, Html, Scripts } from '@tanstack/vue-router';
       <a
         class="sr-only rounded-lg bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-margin focus:z-30"
         href="#main"
-        >Skip to content</a
       >
+        Skip to content
+      </a>
       <slot />
       <Scripts />
     </Body>

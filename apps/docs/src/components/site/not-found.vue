@@ -14,9 +14,9 @@ import { FIRST_PAGE } from '@/utils/docs';
       The link may be old, or the page moved. The docs have every page in the sidebar.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <LinkButton size="md" to="/docs/$slug" :params="{ slug: FIRST_PAGE }"
-        >Open the docs</LinkButton
-      >
+      <LinkButton size="md" to="/docs/$slug" :params="{ slug: FIRST_PAGE }">
+        Open the docs
+      </LinkButton>
       <LinkButton variant="secondary" size="md" to="/">Home</LinkButton>
     </div>
   </Container>

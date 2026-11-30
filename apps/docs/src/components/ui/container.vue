@@ -13,7 +13,7 @@ const { as = 'div', space = 'none' } = defineProps<{
 </script>
 
 <template>
-  <component :is="as" class="mx-auto max-w-page px-margin" :class="SPACES[space]"
-    ><slot
-  /></component>
+  <component :is="as" class="mx-auto max-w-page px-margin" :class="SPACES[space]">
+    <slot />
+  </component>
 </template>

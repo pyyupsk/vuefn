@@ -17,6 +17,7 @@ const { variant = 'primary', size = 'lg' } = defineProps<{
   <a
     class="inline-flex items-center rounded-full font-medium transition active:scale-98"
     :class="[VARIANTS[variant], SIZES[size]]"
-    ><slot
-  /></a>
+  >
+    <slot />
+  </a>
 </template>

@@ -8,7 +8,7 @@ const { as = 'div', padding = 'md' } = defineProps<{
 </script>
 
 <template>
-  <component :is="as" class="rounded-2xl border border-border bg-card" :class="PADDINGS[padding]"
-    ><slot
-  /></component>
+  <component :is="as" class="rounded-2xl border border-border bg-card" :class="PADDINGS[padding]">
+    <slot />
+  </component>
 </template>

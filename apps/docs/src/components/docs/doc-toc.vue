@@ -50,8 +50,9 @@ onBeforeUnmount(() => observer?.disconnect());
           ]"
           :href="`#${heading.id}`"
           :aria-current="heading.id === active ? 'location' : undefined"
-          >{{ heading.text }}</a
         >
+          {{ heading.text }}
+        </a>
       </li>
     </ul>
   </nav>

@@ -90,9 +90,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
     >
       <span class="hidden sm:inline">Search docs</span>
       <span class="sm:hidden">Search</span>
-      <kbd class="hidden rounded-md border border-border px-1.5 font-sans text-xs sm:inline"
-        >⌘K</kbd
-      >
+      <kbd class="hidden rounded-md border border-border px-1.5 font-sans text-xs sm:inline">
+        ⌘K
+      </kbd>
     </button>
     <dialog
       ref="dialog"

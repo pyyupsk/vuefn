@@ -41,15 +41,16 @@ const { manager } = useManager();
         <p
           class="inline-flex items-center gap-2 rounded-full border border-background/15 px-3 py-1 text-sm text-background/70"
         >
-          <i class="size-1.5 rounded-full bg-brand-400" />{{ VERSION }} · MIT
+          <i class="size-1.5 rounded-full bg-brand-400" />
+          {{ VERSION }} · MIT
         </p>
-        <SectionHeading id="cta-h" balance class="mt-6 max-w-xl"
-          >Start with a side project, and open an issue when something breaks.</SectionHeading
-        >
+        <SectionHeading id="cta-h" balance class="mt-6 max-w-xl">
+          Start with a side project, and open an issue when something breaks.
+        </SectionHeading>
         <div class="mt-9 flex flex-wrap gap-3">
-          <LinkButton to="/docs/$slug" :params="{ slug: 'quick-start' }"
-            >Read the quick start</LinkButton
-          >
+          <LinkButton to="/docs/$slug" :params="{ slug: 'quick-start' }">
+            Read the quick start
+          </LinkButton>
           <Button variant="inverse" :href="`${REPO}/issues`">Open an issue</Button>
         </div>
       </div>
@@ -65,12 +66,10 @@ const { manager } = useManager();
         </figcaption>
         <ol class="space-y-3 px-5 py-5 font-mono text-sm">
           <li v-for="[command, what] in STEPS" :key="command" class="flex flex-wrap gap-x-3">
-            <span
-              ><span class="text-code-muted-foreground">$ </span
-              ><span class="text-code-active-foreground">{{
-                forManager(command, manager)
-              }}</span></span
-            >
+            <span>
+              <span class="text-code-muted-foreground">{{ '$ ' }}</span>
+              <span class="text-code-active-foreground">{{ forManager(command, manager) }}</span>
+            </span>
             <span class="text-pretty text-code-muted-foreground"># {{ what }}</span>
           </li>
         </ol>

@@ -41,16 +41,18 @@ function screenFor(screen: string) {
     <SectionHeading
       id="cli-h"
       lede="The CLI makes the app, and Vite runs it on workerd from the first page."
-      >From zero to a page</SectionHeading
     >
+      From zero to a page
+    </SectionHeading>
     <PmSwitch class="mt-6" />
     <ol class="mt-12 grid gap-6 lg:grid-cols-3">
       <li v-for="(step, index) in steps" :key="step.title" class="flex flex-col">
         <p class="flex items-baseline gap-3">
           <span
             class="grid size-7 flex-none place-items-center rounded-full border border-border bg-card font-mono text-xs"
-            >{{ index + 1 }}</span
           >
+            {{ index + 1 }}
+          </span>
           <span class="text-lg font-medium">{{ step.title }}</span>
         </p>
         <p class="mt-2 pl-10 text-muted-foreground">{{ step.text }}</p>

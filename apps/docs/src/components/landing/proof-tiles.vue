@@ -16,8 +16,9 @@ defineProps<{ items: readonly (readonly [string, string, string])[] }>();
       <SectionHeading
         id="proof-h"
         lede="vuefn adds one transform. The rest is software you already know."
-        >Built on, tested with</SectionHeading
       >
+        Built on, tested with
+      </SectionHeading>
     </div>
     <dl class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
       <div
@@ -30,7 +31,8 @@ defineProps<{ items: readonly (readonly [string, string, string])[] }>();
             class="flex size-5 flex-none [&>svg]:size-full [&>svg]:fill-current"
             aria-hidden="true"
             v-html="LOGOS[`/src/assets/logos/${logo}.svg`]"
-          />{{ name }}
+          />
+          {{ name }}
         </dt>
         <dd class="text-right text-sm text-muted-foreground">{{ what }}</dd>
       </div>

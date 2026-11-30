@@ -12,6 +12,8 @@ import Badge from '../-components/badge.vue';
 
 <template>
   <section>
+    <!-- the e2e test reads this heading byte for byte -->
+    <!-- prettier-ignore -->
     <h2>Posts <Badge text="nested" /></h2>
     <Outlet />
   </section>

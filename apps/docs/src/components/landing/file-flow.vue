@@ -77,7 +77,8 @@ export const Route =
     <li class="grid gap-4">
       <Card v-for="run in RUNS" :key="run.title">
         <p class="flex items-center gap-2 font-medium">
-          <i class="size-2.5 rounded-full" :class="run.dot" />{{ run.title }}
+          <i class="size-2.5 rounded-full" :class="run.dot" />
+          {{ run.title }}
         </p>
         <ul class="mt-3 space-y-1.5 text-sm text-muted-foreground">
           <li v-for="line in run.lines" :key="line">{{ line }}</li>

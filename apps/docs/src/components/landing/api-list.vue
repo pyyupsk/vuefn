@@ -23,9 +23,10 @@ defineProps<{
           >
             <span class="flex items-center gap-3">
               <i v-if="row.where === 'build'" class="size-2 flex-none rounded-full bg-input" />
-              <i v-else class="flex size-2 flex-none overflow-hidden rounded-full"
-                ><i class="w-1/2 bg-worker" /><i class="w-1/2 bg-browser"
-              /></i>
+              <i v-else class="flex size-2 flex-none overflow-hidden rounded-full">
+                <i class="w-1/2 bg-worker" />
+                <i class="w-1/2 bg-browser" />
+              </i>
               <code class="font-mono text-sm">{{ row.name }}</code>
             </span>
             <span class="ml-auto text-right text-xs text-muted-foreground">{{ row.from }}</span>
@@ -43,14 +44,17 @@ defineProps<{
           </li>
         </Card>
         <p class="mt-4 flex gap-5 text-xs text-muted-foreground">
-          <span class="inline-flex items-center gap-2"
-            ><i class="flex size-2 overflow-hidden rounded-full"
-              ><i class="w-1/2 bg-worker" /><i class="w-1/2 bg-browser" /></i
-            >Worker and browser</span
-          >
-          <span class="inline-flex items-center gap-2"
-            ><i class="size-2 rounded-full bg-input" />Build time</span
-          >
+          <span class="inline-flex items-center gap-2">
+            <i class="flex size-2 overflow-hidden rounded-full">
+              <i class="w-1/2 bg-worker" />
+              <i class="w-1/2 bg-browser" />
+            </i>
+            Worker and browser
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i class="size-2 rounded-full bg-input" />
+            Build time
+          </span>
         </p>
       </div>
       <div class="lg:col-span-6">
@@ -63,10 +67,11 @@ defineProps<{
           <div class="code-plain px-5 py-4 font-mono text-xs leading-6" v-html="config" />
         </figure>
         <p class="mt-5 max-w-lede text-muted-foreground">
-          <code class="font-mono text-sm text-foreground">vuefn()</code> takes the place of
-          <code class="font-mono text-sm text-foreground">tanstackStart()</code> and takes the same
-          options. Every other option is a TanStack route or Start option. vuefn adds none of its
-          own.
+          <code class="font-mono text-sm text-foreground">vuefn()</code>
+          takes the place of
+          <code class="font-mono text-sm text-foreground">tanstackStart()</code>
+          and takes the same options. Every other option is a TanStack route or Start option. vuefn
+          adds none of its own.
         </p>
       </div>
     </div>

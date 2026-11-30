@@ -19,22 +19,29 @@ defineProps<{ current?: 'docs' }>();
       <SiteLogo />
       <span
         class="hidden rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground sm:inline"
-        >v{{ VERSION }}</span
       >
+        v{{ VERSION }}
+      </span>
       <nav class="flex gap-5 text-sm text-muted-foreground" aria-label="Main">
         <Link
           class="transition-colors hover:text-foreground"
           :class="{ 'font-medium text-foreground': current === 'docs' }"
           to="/docs/$slug"
           :params="{ slug: FIRST_PAGE }"
-          >Docs</Link
         >
+          Docs
+        </Link>
         <a class="transition-colors hover:text-foreground" :href="REPO">GitHub</a>
       </nav>
       <SiteSearch class="ml-auto" />
-      <LinkButton class="max-sm:hidden" size="sm" to="/docs/$slug" :params="{ slug: 'quick-start' }"
-        >Get started</LinkButton
+      <LinkButton
+        class="max-sm:hidden"
+        size="sm"
+        to="/docs/$slug"
+        :params="{ slug: 'quick-start' }"
       >
+        Get started
+      </LinkButton>
     </Container>
   </header>
 </template>

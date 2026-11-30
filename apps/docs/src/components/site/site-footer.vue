@@ -13,9 +13,9 @@ import { FIRST_PAGE } from '@/utils/docs';
       <SiteLogo class="text-foreground" />
       <span>One .vue file per route</span>
       <nav class="flex gap-5 md:ml-auto" aria-label="Footer">
-        <Link class="hover:text-foreground" to="/docs/$slug" :params="{ slug: FIRST_PAGE }"
-          >Docs</Link
-        >
+        <Link class="hover:text-foreground" to="/docs/$slug" :params="{ slug: FIRST_PAGE }">
+          Docs
+        </Link>
         <a class="hover:text-foreground" :href="REPO">GitHub</a>
         <a class="hover:text-foreground" href="https://www.npmjs.com/package/@vuefn/core">npm</a>
         <a class="hover:text-foreground" :href="`${REPO}/releases`">Releases</a>
