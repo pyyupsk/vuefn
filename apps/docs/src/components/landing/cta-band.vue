@@ -68,7 +68,7 @@ const { manager } = useManager();
                 forManager(command, manager)
               }}</span></span
             >
-            <span class="text-code-muted-foreground"># {{ what }}</span>
+            <span class="text-pretty text-code-muted-foreground"># {{ what }}</span>
           </li>
         </ol>
       </figure>

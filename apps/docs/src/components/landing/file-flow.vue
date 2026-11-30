@@ -38,11 +38,11 @@ const RUNS = [
         <li
           v-for="part in PAGE_PARTS"
           :key="part.tag"
-          class="flex items-baseline justify-between gap-3 rounded-lg border-l-2 bg-muted px-3 py-2"
+          class="flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg border-l-2 bg-muted px-3 py-2"
           :class="part.where === 'both' ? 'border-worker shadow-edge-browser' : 'border-browser'"
         >
-          <code class="font-mono text-snippet">{{ part.tag }}</code>
-          <span class="text-right text-sm text-muted-foreground">{{ part.what }}</span>
+          <code class="font-mono text-snippet whitespace-nowrap">{{ part.tag }}</code>
+          <span class="ml-auto text-right text-sm text-muted-foreground">{{ part.what }}</span>
         </li>
       </ul>
       <p class="mt-auto pt-5 text-sm text-muted-foreground">

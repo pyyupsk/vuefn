@@ -19,7 +19,7 @@ defineProps<{
           <li
             v-for="row in rows"
             :key="row.name"
-            class="flex items-center justify-between gap-4 border-b border-border px-5 py-3 last:border-b-0"
+            class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-5 py-3 last:border-b-0"
           >
             <span class="flex items-center gap-3">
               <i v-if="row.where === 'build'" class="size-2 flex-none rounded-full bg-input" />
@@ -28,7 +28,7 @@ defineProps<{
               /></i>
               <code class="font-mono text-sm">{{ row.name }}</code>
             </span>
-            <span class="text-right text-xs text-muted-foreground">{{ row.from }}</span>
+            <span class="ml-auto text-right text-xs text-muted-foreground">{{ row.from }}</span>
           </li>
         </Card>
         <h3 class="mt-8 text-sm font-medium text-muted-foreground">The CLI</h3>
@@ -36,10 +36,10 @@ defineProps<{
           <li
             v-for="[flag, what] in flags"
             :key="flag"
-            class="flex items-center justify-between gap-4 border-b border-border px-5 py-3 last:border-b-0"
+            class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-5 py-3 last:border-b-0"
           >
             <code class="font-mono text-sm">{{ flag }}</code>
-            <span class="text-right text-xs text-muted-foreground">{{ what }}</span>
+            <span class="ml-auto text-right text-xs text-muted-foreground">{{ what }}</span>
           </li>
         </Card>
         <p class="mt-4 flex gap-5 text-xs text-muted-foreground">

@@ -40,7 +40,7 @@ function command(name: string) {
           <li
             v-for="[path, why, main] in template.files"
             :key="path"
-            class="flex items-center gap-2"
+            class="flex flex-wrap items-center gap-x-2 gap-y-0.5"
           >
             <FileIcon :name="path.split('/').pop() ?? path" />
             <code
@@ -48,7 +48,7 @@ function command(name: string) {
               :class="main ? 'font-medium' : 'text-muted-foreground'"
               >{{ path }}</code
             >
-            <span class="ml-auto flex-none text-xs text-muted-foreground">{{ why }}</span>
+            <span class="ml-auto text-xs text-muted-foreground">{{ why }}</span>
           </li>
         </ul>
         <div

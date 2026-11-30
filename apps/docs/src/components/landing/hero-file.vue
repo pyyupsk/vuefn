@@ -45,7 +45,7 @@ const cursor = ref(1);
 
 const file = computed(() => props.files[active.value]);
 const readout = computed(() =>
-  hovered.value ? file.value?.says[hovered.value] : 'Point at a line to see where it runs.',
+  hovered.value ? file.value?.says[hovered.value] : 'Point at or tap a line to see where it runs.',
 );
 const language = computed(() => LANGUAGES[file.value?.name.split('.').pop() ?? '']);
 
@@ -69,6 +69,13 @@ function onPoint(event: PointerEvent) {
 
   if (line) {
     cursor.value = [...(line.parentElement?.children ?? [])].indexOf(line) + 1;
+  }
+}
+
+// a tap ends with a pointerleave, so keep the line it picked
+function onLeave(event: PointerEvent) {
+  if (event.pointerType !== 'touch') {
+    hovered.value = '';
   }
 }
 
@@ -224,7 +231,7 @@ async function onKey(event: KeyboardEvent) {
             tabindex="0"
             :aria-labelledby="`tab-${file?.id}`"
             @pointerover="onPoint"
-            @pointerleave="hovered = ''"
+            @pointerleave="onLeave"
             v-html="html[active]"
           />
           <div
