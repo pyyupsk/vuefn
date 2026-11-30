@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Card from '@/components/ui/card.vue';
+
 const PAGE_PARTS = [
   { tag: '<script lang="ts">', what: 'loader, server functions', where: 'both' },
   { tag: '<script setup>', what: 'reads the loader data', where: 'browser' },
@@ -29,7 +31,7 @@ const RUNS = [
 
 <template>
   <ol class="grid gap-4 lg:grid-cols-flow lg:items-stretch">
-    <li class="flex flex-col rounded-2xl border border-border bg-card p-6">
+    <Card as="li" class="flex flex-col">
       <p class="font-mono text-xs text-muted-foreground">You write</p>
       <p class="mt-2 font-mono text-sm font-medium">src/pages/posts/$id.vue</p>
       <ul class="mt-5 space-y-2" aria-label="Blocks in the page">
@@ -46,13 +48,13 @@ const RUNS = [
       <p class="mt-auto pt-5 text-sm text-muted-foreground">
         vuefn reads the first block. Vue compiles the other two as it always does.
       </p>
-    </li>
+    </Card>
 
     <li aria-hidden="true" class="grid place-items-center text-2xl text-muted-foreground">
       <span class="rotate-90 lg:rotate-0">→</span>
     </li>
 
-    <li class="flex flex-col rounded-2xl border border-border bg-card p-6">
+    <Card as="li" class="flex flex-col">
       <p class="font-mono text-xs text-muted-foreground">vuefn writes</p>
       <p class="mt-2 font-mono text-sm font-medium">src/.vuefn/routes/posts/$id.ts</p>
       <pre
@@ -66,25 +68,21 @@ export const Route =
       <p class="mt-auto pt-5 text-sm text-muted-foreground">
         The path comes from the file name. TanStack Start reads this file like any route.
       </p>
-    </li>
+    </Card>
 
     <li aria-hidden="true" class="grid place-items-center text-2xl text-muted-foreground">
       <span class="rotate-90 lg:rotate-0">→</span>
     </li>
 
     <li class="grid gap-4">
-      <div
-        v-for="run in RUNS"
-        :key="run.title"
-        class="rounded-2xl border border-border bg-card p-6"
-      >
+      <Card v-for="run in RUNS" :key="run.title">
         <p class="flex items-center gap-2 font-medium">
           <i class="size-2.5 rounded-full" :class="run.dot" />{{ run.title }}
         </p>
         <ul class="mt-3 space-y-1.5 text-sm text-muted-foreground">
           <li v-for="line in run.lines" :key="line">{{ line }}</li>
         </ul>
-      </div>
+      </Card>
     </li>
   </ol>
 </template>

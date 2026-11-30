@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Card from '@/components/ui/card.vue';
 import type { Feature } from '@/content/landing';
 
 defineProps<{ features: readonly Feature[] }>();
@@ -10,10 +11,12 @@ defineProps<{ features: readonly Feature[] }>();
       What one file gives you
     </h2>
     <ul class="mt-12 grid gap-4 md:grid-cols-2">
-      <li
+      <Card
         v-for="feature in features"
         :key="feature.id"
-        class="flex flex-col rounded-2xl border border-border bg-card p-6 lg:p-8"
+        as="li"
+        padding="lg"
+        class="flex flex-col"
       >
         <h3 class="text-lg font-medium">{{ feature.title }}</h3>
         <p class="mt-2 max-w-md text-muted-foreground">{{ feature.text }}</p>
@@ -76,7 +79,7 @@ defineProps<{ features: readonly Feature[] }>();
             <p>]</p>
           </template>
         </div>
-      </li>
+      </Card>
     </ul>
   </div>
 </template>

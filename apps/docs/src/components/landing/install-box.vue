@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 
 import PmSwitch from '@/components/landing/pm-switch.vue';
+import Card from '@/components/ui/card.vue';
 import CopyButton from '@/components/ui/copy-button.vue';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
@@ -12,7 +13,7 @@ const command = computed(() => forManager('npm create vuefn@latest', manager.val
 </script>
 
 <template>
-  <div class="max-w-md overflow-hidden rounded-2xl border border-border bg-card">
+  <Card padding="none" class="max-w-md overflow-hidden">
     <div class="border-b border-border p-2">
       <PmSwitch class="border-0 bg-transparent p-0" />
     </div>
@@ -20,5 +21,5 @@ const command = computed(() => forManager('npm create vuefn@latest', manager.val
       <code class="truncate font-mono text-sm">{{ command }}</code>
       <CopyButton class="flex-none" :text="command" :aria-label="`Copy ${command}`" />
     </div>
-  </div>
+  </Card>
 </template>

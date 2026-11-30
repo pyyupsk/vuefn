@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Card from '@/components/ui/card.vue';
 import type { ApiRow } from '@/content/landing';
 
 defineProps<{
@@ -15,7 +16,7 @@ defineProps<{
     </h2>
     <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-6">
-        <ul class="overflow-hidden rounded-2xl border border-border bg-card" aria-label="Exports">
+        <Card as="ul" padding="none" class="overflow-hidden" aria-label="Exports">
           <li
             v-for="row in rows"
             :key="row.name"
@@ -30,12 +31,9 @@ defineProps<{
             </span>
             <span class="text-right text-xs text-muted-foreground">{{ row.from }}</span>
           </li>
-        </ul>
+        </Card>
         <h3 class="mt-8 text-sm font-medium text-muted-foreground">The CLI</h3>
-        <ul
-          class="mt-3 overflow-hidden rounded-2xl border border-border bg-card"
-          aria-label="CLI flags"
-        >
+        <Card as="ul" padding="none" class="mt-3 overflow-hidden" aria-label="CLI flags">
           <li
             v-for="[flag, what] in flags"
             :key="flag"
@@ -44,7 +42,7 @@ defineProps<{
             <code class="font-mono text-sm">{{ flag }}</code>
             <span class="text-right text-xs text-muted-foreground">{{ what }}</span>
           </li>
-        </ul>
+        </Card>
         <p class="mt-4 flex gap-5 text-xs text-muted-foreground">
           <span class="inline-flex items-center gap-2"
             ><i class="flex size-2 overflow-hidden rounded-full"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import FileIcon from '@/components/landing/file-icon.vue';
 import PmSwitch from '@/components/landing/pm-switch.vue';
+import Card from '@/components/ui/card.vue';
 import type { Template } from '@/content/landing';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
@@ -24,10 +25,11 @@ function command(name: string) {
     </p>
     <PmSwitch class="mt-6" />
     <ul class="mt-12 grid gap-4 lg:grid-cols-3">
-      <li
+      <Card
         v-for="(template, index) in templates"
         :key="template.name"
-        class="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-6"
+        as="li"
+        class="flex min-w-0 flex-col"
       >
         <h3 class="font-mono text-lg font-medium">{{ template.name }}</h3>
         <p class="mt-2 text-muted-foreground">{{ template.description }}</p>
@@ -57,7 +59,7 @@ function command(name: string) {
           class="mt-auto block overflow-x-auto rounded-lg bg-muted px-3 py-2 font-mono text-xs whitespace-nowrap"
           >{{ command(template.name) }}</code
         >
-      </li>
+      </Card>
     </ul>
   </div>
 </template>
