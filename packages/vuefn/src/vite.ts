@@ -6,6 +6,7 @@ import type { PluginOption } from 'vite';
 
 import { generateRoutes } from '#lib/generate';
 import type { RouteFiles } from '#lib/generate';
+import { HTML_MODULE, fixHtml } from '#utils/html';
 import { PAGES_DIR, ROUTES_DIR } from '#utils/route-file';
 import { pageModule } from '#utils/sfc';
 
@@ -85,6 +86,10 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
         server.watcher.on('unlink', update);
       },
       transform(code, id) {
+        if (id.includes(HTML_MODULE)) {
+          return fixHtml(code);
+        }
+
         const target = routes.get(id);
 
         if (target) {

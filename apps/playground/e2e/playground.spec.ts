@@ -9,6 +9,26 @@ test('renders the page and its loader on the server', async ({ request }) => {
   expect(html.match(/<title>/g)).toHaveLength(1);
 });
 
+test('keeps the server-rendered page after hydration', async ({ page }) => {
+  await page.addInitScript(() => {
+    const removed: string[] = [];
+    Object.assign(window, { removed });
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (node instanceof HTMLElement && node.querySelector('h1')) {
+            removed.push(node.tagName);
+          }
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(await page.evaluate(() => (window as unknown as { removed: string[] }).removed)).toEqual(
+    [],
+  );
+});
+
 test('calls a server function from a button after hydration', async ({ page }) => {
   await page.goto('/');
   const latest = page.getByTestId('latest');

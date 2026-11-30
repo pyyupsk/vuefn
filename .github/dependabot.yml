@@ -17,5 +17,5 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # patches/ fits one @tanstack/vue-router version, and the peer range moves with it (ADR-6)
+      # the Html fix in packages/vuefn/src/utils/html.ts fits one @tanstack/vue-router version, and the peer range moves with it
       - dependency-name: '@tanstack/*'

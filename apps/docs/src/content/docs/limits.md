@@ -21,7 +21,7 @@
 
 ## Known bugs
 
-- `Html` from `@tanstack/vue-router` 1.170.42 mounts the page a second time after hydration, so every component mounts twice and CSS animations start again. The fix is in [TanStack/router#8816](https://github.com/TanStack/router/pull/8816) and is not released yet ([#8815](https://github.com/TanStack/router/issues/8815)).
+- `Html` from `@tanstack/vue-router` 1.170.42 mounts the page a second time after hydration, so every component mounts twice and CSS animations start again ([#8815](https://github.com/TanStack/router/issues/8815)). The vuefn plugin fixes that module in your app until [TanStack/router#8816](https://github.com/TanStack/router/pull/8816) is released.
 
 ## Tested with
 
