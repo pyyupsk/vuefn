@@ -42,6 +42,7 @@ import { Link } from '@tanstack/vue-router';
 
 import ApiList from '@/components/landing/api-list.vue';
 import CliSteps from '@/components/landing/cli-steps.vue';
+import CtaBand from '@/components/landing/cta-band.vue';
 import FeatureGrid from '@/components/landing/feature-grid.vue';
 import FileFlow from '@/components/landing/file-flow.vue';
 import HeroFile from '@/components/landing/hero-file.vue';
@@ -51,7 +52,7 @@ import TemplatePicker from '@/components/landing/template-picker.vue';
 import SiteFooter from '@/components/site/site-footer.vue';
 import SiteHeader from '@/components/site/site-header.vue';
 import { API, CLI_FLAGS, CLI_STEPS, FEATURES, PROOF } from '@/content/landing';
-import { REPO, VERSION } from '@/content/site';
+import { VERSION } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
 
 const code = route.useLoaderData();
@@ -144,30 +145,7 @@ const code = route.useLoaderData();
     </section>
 
     <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="cta-h">
-      <div
-        class="flex flex-col items-center rounded-3xl bg-foreground px-8 py-20 text-center text-background md:px-14"
-      >
-        <h2
-          id="cta-h"
-          class="max-w-2xl text-section text-balance leading-tight font-semibold tracking-display"
-        >
-          vuefn is {{ VERSION }}. Start with a side project, and open an issue when something
-          breaks.
-        </h2>
-        <div class="mt-9 flex flex-wrap justify-center gap-3">
-          <Link
-            class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
-            to="/docs/$slug"
-            :params="{ slug: 'quick-start' }"
-            >Read the quick start</Link
-          >
-          <a
-            class="inline-flex h-12 items-center rounded-full border border-background/25 px-6 font-medium transition hover:bg-background/10 active:scale-98"
-            :href="`${REPO}/issues`"
-            >Open an issue</a
-          >
-        </div>
-      </div>
+      <CtaBand />
     </section>
   </main>
 
