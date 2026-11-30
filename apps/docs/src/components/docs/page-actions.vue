@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 
-import Codicon from '@/components/landing/codicon.vue';
+import Codicon from '@/components/ui/codicon.vue';
 import type { CodiconName } from '@/content/codicons';
 import { SITE_URL } from '@/content/site';
 import { copy } from '@/utils/copy';

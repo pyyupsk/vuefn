@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 
-import Codicon from '@/components/landing/codicon.vue';
 import FileIcon from '@/components/landing/file-icon.vue';
+import Codicon from '@/components/ui/codicon.vue';
 import type { CodiconName } from '@/content/codicons';
 import type { HeroFile, Where } from '@/content/landing';
 
