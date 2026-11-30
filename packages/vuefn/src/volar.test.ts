@@ -48,6 +48,21 @@ describe('volar plugin', () => {
     expect(text(file)).toContain('defineRoute("/posts/", {');
   });
 
+  it('finds the route file of a page in a folder named pages', () => {
+    const page = join(root, 'pages', 'docs', 'pages', 'intro.vue');
+    const route = join(root, '.vuefn', 'routes', 'docs', 'pages', 'intro.ts');
+    mkdirSync(dirname(page), { recursive: true });
+    mkdirSync(dirname(route), { recursive: true });
+    writeFileSync(route, 'export const Route = createFileRoute("/docs/pages/intro")({});');
+    const file: File = {
+      id: 'script_ts',
+      lang: 'ts',
+      content: [['export const route = defineRoute({});', 'script', 0, {}]],
+    };
+    plugin().resolveEmbeddedCode(page, {}, file);
+    expect(text(file)).toContain('defineRoute("/docs/pages/intro", {');
+  });
+
   it('reads the route file from a Windows path', () => {
     const fileName = source();
     const file: File = {

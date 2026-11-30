@@ -51,18 +51,19 @@ function partOf(part: CodePart): string {
 
 function routePathOf(fileName: string): string | null {
   const file = fileName.replaceAll('\\', '/');
-  const at = file.lastIndexOf(`/${PAGES_DIR}/`);
+  const marker = `/${PAGES_DIR}/`;
 
-  if (at < 0) {
-    return null;
+  // a page can sit in a folder that is also named pages, so try each one from the outside in
+  for (let at = file.indexOf(marker); at >= 0; at = file.indexOf(marker, at + 1)) {
+    // the route file does not exist until the first vite dev or build
+    try {
+      return routeFilePath(readFileSync(routeFileFor(file.slice(0, at), file), 'utf8'));
+    } catch {
+      continue;
+    }
   }
 
-  // the route file does not exist until the first vite dev or build
-  try {
-    return routeFilePath(readFileSync(routeFileFor(file.slice(0, at), file), 'utf8'));
-  } catch {
-    return null;
-  }
+  return null;
 }
 
 function withPath(content: CodePart[], path: string): CodePart[] {
