@@ -296,25 +296,31 @@ export const PROOF: readonly (readonly [string, string])[] = [
   ['MIT', 'no runtime of its own'],
 ];
 
-export const FEATURES: readonly Readonly<{ title: string; text: string; code: string }>[] = [
+export type Feature = Readonly<{
+  id: 'server' | 'typed' | 'workers' | 'runtime';
+  title: string;
+  text: string;
+}>;
+
+export const FEATURES: readonly Feature[] = [
   {
+    id: 'server',
     title: 'Server code in the page',
     text: 'A createServerFn in the route block runs on the Worker. The browser gets only the call.',
-    code: 'createServerFn()',
   },
   {
+    id: 'typed',
     title: 'Typed from the file name',
     text: 'useLoaderData, useParams and Link know the route, and you never write its path.',
-    code: 'route.useParams()',
   },
   {
+    id: 'workers',
     title: 'Cloudflare Workers',
     text: 'D1 and env come in through the Worker. Prerendered pages are served as static files.',
-    code: 'cloudflare:workers',
   },
   {
+    id: 'runtime',
     title: 'No runtime of its own',
     text: 'TanStack Start does the routing and the server render. vuefn only moves one block.',
-    code: '@vuefn/core/vite',
   },
 ];

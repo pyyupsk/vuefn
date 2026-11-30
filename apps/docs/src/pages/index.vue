@@ -42,6 +42,7 @@ import { Link } from '@tanstack/vue-router';
 
 import ApiList from '@/components/landing/api-list.vue';
 import CliSteps from '@/components/landing/cli-steps.vue';
+import FeatureGrid from '@/components/landing/feature-grid.vue';
 import FileFlow from '@/components/landing/file-flow.vue';
 import HeroFile from '@/components/landing/hero-file.vue';
 import InstallBox from '@/components/landing/install-box.vue';
@@ -105,18 +106,7 @@ const code = route.useLoaderData();
     </section>
 
     <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="features-h">
-      <h2 id="features-h" class="sr-only">What you get</h2>
-      <ul class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        <li
-          v-for="feature in FEATURES"
-          :key="feature.title"
-          class="flex flex-col border-t border-foreground pt-5"
-        >
-          <h3 class="text-lg font-medium">{{ feature.title }}</h3>
-          <p class="mt-2 text-muted-foreground">{{ feature.text }}</p>
-          <code class="mt-4 self-start font-mono text-sm text-brand-700">{{ feature.code }}</code>
-        </li>
-      </ul>
+      <FeatureGrid :features="FEATURES" />
     </section>
 
     <section class="border-y border-border bg-muted/60" aria-labelledby="flow-h">
