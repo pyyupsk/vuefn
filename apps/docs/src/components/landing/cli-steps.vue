@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PmSwitch from '@/components/landing/pm-switch.vue';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
 
@@ -26,6 +27,7 @@ function screenFor(screen: string) {
     <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
       The CLI makes the app, and Vite runs it on workerd from the first page.
     </p>
+    <PmSwitch class="mt-6" />
     <ol class="mt-12 grid gap-6 lg:grid-cols-3">
       <li v-for="(step, index) in steps" :key="step.title" class="flex flex-col">
         <p class="flex items-baseline gap-3">

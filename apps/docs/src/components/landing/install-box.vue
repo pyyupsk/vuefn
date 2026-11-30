@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 
+import PmSwitch from '@/components/landing/pm-switch.vue';
 import { useManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
-import { MANAGERS, forManager } from '@/utils/package-manager';
+import { forManager } from '@/utils/package-manager';
 
-const { manager, pick } = useManager();
+const { manager } = useManager();
 
 const command = computed(() => forManager('npm create vuefn@latest', manager.value));
 const copied = ref(false);
@@ -13,17 +14,8 @@ const copied = ref(false);
 
 <template>
   <div class="max-w-md overflow-hidden rounded-2xl border border-border bg-card">
-    <div class="flex gap-1 border-b border-border px-2 pt-2" aria-label="Package manager">
-      <button
-        v-for="name in MANAGERS"
-        :key="name"
-        type="button"
-        :aria-pressed="name === manager"
-        class="-mb-px cursor-pointer border-b-2 border-transparent px-2.5 pt-1 pb-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-foreground aria-pressed:text-foreground"
-        @click="pick(name)"
-      >
-        {{ name }}
-      </button>
+    <div class="border-b border-border p-2">
+      <PmSwitch class="border-0 bg-transparent p-0" />
     </div>
     <div class="flex items-center justify-between gap-3 py-2 pr-2 pl-4">
       <code class="truncate font-mono text-sm">{{ command }}</code>

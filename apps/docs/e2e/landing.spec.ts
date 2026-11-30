@@ -53,10 +53,13 @@ test('says where a line of the hero file runs', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'In the browser' })).toBeFocused();
 });
 
-test('switches the template sheet', async ({ page }) => {
+test('shows every template with its files and command', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'd1', exact: true }).click();
-  await expect(page.getByText('npm create vuefn@latest my-app -- --template d1')).toBeVisible();
+  await Promise.all(
+    ['minimal', 'tailwind', 'd1'].map((name) =>
+      expect(page.getByText(`npm create vuefn@latest -- --template ${name}`)).toBeVisible(),
+    ),
+  );
   await expect(page.getByRole('list', { name: 'Files in the d1 template' })).toContainText(
     'migrations/0001_init.sql',
   );
@@ -84,13 +87,18 @@ test('hydrates without console errors on a phone', async ({ browser }) => {
 
 test('shows every command in the chosen package manager', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'pnpm', exact: true }).click();
-  await expect(page.getByText('pnpm create vuefn my-app --template minimal')).toBeVisible();
+  const pnpm = page.getByRole('button', { name: 'pnpm', exact: true });
+  await page
+    .locator('section', { has: page.getByRole('heading', { name: 'Start from a template' }) })
+    .getByRole('button', { name: 'pnpm', exact: true })
+    .click();
+  await expect(page.getByText('pnpm create vuefn --template minimal')).toBeVisible();
   await expect(page.getByText('$ pnpm create vuefn', { exact: false })).toBeVisible();
+  await expect(page.getByText('pnpm create vuefn', { exact: true })).toBeVisible();
   await page.reload({ waitUntil: 'networkidle' });
-  await expect(page.getByRole('button', { name: 'pnpm', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
+  await expect(pnpm).toHaveCount(3);
+  await Promise.all(
+    (await pnpm.all()).map((button) => expect(button).toHaveAttribute('aria-pressed', 'true')),
   );
   await page.goto('/docs/quick-start');
   await expect(page.locator('[data-pm="pnpm"]').first()).toHaveAttribute('aria-pressed', 'true');
