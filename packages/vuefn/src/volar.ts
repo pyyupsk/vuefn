@@ -31,10 +31,13 @@ const vuefn: LanguagePlugin = () => ({
     if (
       file.id !== 'script_ts' ||
       !file.content.some((part) => partOf(part).includes('defineRoute'))
-    )
+    ) {
       return;
+    }
     const path = routePathOf(fileName);
-    if (!path) return;
+    if (!path) {
+      return;
+    }
     file.content = withPath(file.content, path);
   },
 });
@@ -46,7 +49,9 @@ function partOf(part: CodePart): string {
 function routePathOf(fileName: string): string | null {
   const file = fileName.replaceAll('\\', '/');
   const at = file.lastIndexOf(`/${PAGES_DIR}/`);
-  if (at < 0) return null;
+  if (at < 0) {
+    return null;
+  }
   // the route file does not exist until the first vite dev or build
   try {
     return routeFilePath(readFileSync(routeFileFor(file.slice(0, at), file), 'utf8'));

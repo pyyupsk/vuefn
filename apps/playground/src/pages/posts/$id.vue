@@ -12,7 +12,9 @@ export const getPost = createServerFn()
   .validator((id: string) => id)
   .handler(({ data: id }) => {
     const post = posts.find((p) => p.id === id);
-    if (!post) throw notFound();
+    if (!post) {
+      throw notFound();
+    }
     return post;
   });
 

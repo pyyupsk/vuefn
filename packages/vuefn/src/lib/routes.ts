@@ -17,8 +17,12 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // @tanstack/router-generator keeps its own token regex builder private
 function segmentRegex(token: Config['indexToken']): RegExp {
-  if (typeof token === 'string') return new RegExp(`^(?:${escape(token)})$`);
-  if (token instanceof RegExp) return new RegExp(`^(?:${token.source})$`, token.flags);
+  if (typeof token === 'string') {
+    return new RegExp(`^(?:${escape(token)})$`);
+  }
+  if (token instanceof RegExp) {
+    return new RegExp(`^(?:${token.source})$`, token.flags);
+  }
   return new RegExp(`^(?:${token.regex})$`, token.flags);
 }
 
@@ -28,7 +32,9 @@ export async function readPages(
   pagesDir: string,
   router: RouterOptions = {},
 ): Promise<Map<string, PageRoute>> {
-  if (!existsSync(pagesDir)) throw new Error(`vuefn: no pages directory at ${pagesDir}`);
+  if (!existsSync(pagesDir)) {
+    throw new Error(`vuefn: no pages directory at ${pagesDir}`);
+  }
   const { indexToken, routeToken, routeFilePrefix, routeFileIgnorePrefix, routeFileIgnorePattern } =
     router ?? {};
   const config = getConfig(

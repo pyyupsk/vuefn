@@ -12,10 +12,16 @@ export async function createApp(
   { overwrite = false }: CreateOptions = {},
 ) {
   const error = validateName(name);
-  if (error) throw new Error(error);
+  if (error) {
+    throw new Error(error);
+  }
   const stat = await lstat(target).catch(() => null);
-  if (stat?.isSymbolicLink()) throw new Error('The target is a symbolic link.');
-  if (stat && !stat.isDirectory()) throw new Error('The target is not a directory.');
+  if (stat?.isSymbolicLink()) {
+    throw new Error('The target is a symbolic link.');
+  }
+  if (stat && !stat.isDirectory()) {
+    throw new Error('The target is not a directory.');
+  }
   await mkdir(target, { recursive: true });
   if (!overwrite && (await readdir(target)).length > 0) {
     throw new Error('The target directory is not empty.');

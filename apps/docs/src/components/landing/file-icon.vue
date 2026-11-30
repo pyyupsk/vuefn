@@ -21,7 +21,9 @@ const FOLDERS: Record<string, string> = { src: 'folder-orange-code', assets: 'fo
 const props = defineProps<{ name: string; folder?: boolean }>();
 
 const icon = computed(() => {
-  if (props.folder) return FOLDERS[props.name.split('/').pop() ?? ''] ?? 'folder';
+  if (props.folder) {
+    return FOLDERS[props.name.split('/').pop() ?? ''] ?? 'folder';
+  }
   const ext = props.name.slice(props.name.lastIndexOf('.') + 1);
   return FILE_NAMES[props.name] ?? EXTENSIONS[ext] ?? 'document';
 });

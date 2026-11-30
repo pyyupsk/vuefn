@@ -5,7 +5,9 @@ type Manager = NonNullable<ReturnType<typeof getUserAgent>>;
 
 function command(manager: Manager, action: 'install' | 'run', args: string[] = []) {
   const resolved = resolveCommand(manager, action, args);
-  if (!resolved) throw new Error(`No ${action} command for ${manager}.`);
+  if (!resolved) {
+    throw new Error(`No ${action} command for ${manager}.`);
+  }
   return resolved;
 }
 

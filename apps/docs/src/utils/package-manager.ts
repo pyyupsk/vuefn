@@ -25,9 +25,13 @@ function line(text: string, manager: Manager) {
     return resolve(manager, args.length ? 'add' : 'install', args) ?? text;
   }
   const run = /^npm run (.+)$/.exec(text);
-  if (run?.[1]) return resolve(manager, 'run', run[1].split(' ')) ?? text;
+  if (run?.[1]) {
+    return resolve(manager, 'run', run[1].split(' ')) ?? text;
+  }
   const exec = /^npx (.+)$/.exec(text);
-  if (exec?.[1]) return resolve(manager, 'execute', exec[1].split(' ')) ?? text;
+  if (exec?.[1]) {
+    return resolve(manager, 'execute', exec[1].split(' ')) ?? text;
+  }
   return text;
 }
 
@@ -38,7 +42,9 @@ export function hasNpmCommand(code: string) {
 
 /** Rewrites each npm command of a shell block for another package manager. Other lines stay. */
 export function forManager(code: string, manager: Manager) {
-  if (manager === 'npm') return code;
+  if (manager === 'npm') {
+    return code;
+  }
   return code
     .split('\n')
     .map((text) => line(text, manager))

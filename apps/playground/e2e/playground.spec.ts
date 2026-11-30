@@ -62,7 +62,9 @@ test('sends route headers from the server and keeps them out of the client bundl
 test('hydrates every page without console errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
+    if (message.type() === 'error') {
+      errors.push(message.text());
+    }
   });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');

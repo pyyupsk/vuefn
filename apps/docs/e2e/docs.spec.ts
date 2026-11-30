@@ -44,7 +44,9 @@ test('opens the docs menu on a phone without errors', async ({ browser }) => {
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
+    if (message.type() === 'error') {
+      errors.push(message.text());
+    }
   });
   await page.goto('/docs/quick-start');
   await page.getByText('Menu').click();

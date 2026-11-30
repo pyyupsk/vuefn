@@ -24,7 +24,9 @@ export async function generateRoutes(
     const target = routeFileFor(src, page);
     const source = readFileSync(page, 'utf8');
     // an editor writes the file empty before it writes the new text
-    if (source.trim() === '') continue;
+    if (source.trim() === '') {
+      continue;
+    }
     const code = routeModule(source, page, target, path);
     if (!existsSync(target) || readFileSync(target, 'utf8') !== code) {
       mkdirSync(dirname(target), { recursive: true });
@@ -40,9 +42,13 @@ export async function generateRoutes(
 }
 
 function removeStale(routesDir: string, keep: Set<string>): void {
-  if (!existsSync(routesDir)) return;
+  if (!existsSync(routesDir)) {
+    return;
+  }
   for (const name of readdirSync(routesDir, { recursive: true, encoding: 'utf8' })) {
     const file = join(routesDir, name);
-    if (file.endsWith('.ts') && !keep.has(file)) rmSync(file, { force: true });
+    if (file.endsWith('.ts') && !keep.has(file)) {
+      rmSync(file, { force: true });
+    }
   }
 }

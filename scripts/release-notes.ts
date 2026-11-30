@@ -46,5 +46,7 @@ if (import.meta.main) {
     ],
     { stdio: 'inherit' },
   );
-  if (!previous) writeFileSync(out, firstReleaseNotes(readFileSync(out, 'utf8'), tag, dir));
+  if (!previous) {
+    writeFileSync(out, firstReleaseNotes(readFileSync(out, 'utf8'), tag, dir));
+  }
 }

@@ -62,8 +62,9 @@ let highlighter: Promise<HighlighterCore> | undefined;
 export const noBackground: ShikiTransformer = {
   pre(node) {
     const style = node.properties.style;
-    if (typeof style === 'string')
+    if (typeof style === 'string') {
       node.properties.style = style.replace(/background-color:[^;]*;?/, '');
+    }
   },
 };
 
@@ -95,7 +96,9 @@ export async function highlight(
             {
               line(node, line) {
                 const value = lineData(line);
-                if (value) node.properties['data-where'] = value;
+                if (value) {
+                  node.properties['data-where'] = value;
+                }
               },
             } satisfies ShikiTransformer,
           ]

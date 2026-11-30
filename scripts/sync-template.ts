@@ -12,7 +12,9 @@ export function syncTemplate(version: string, template: string): void {
     dependencies?: Record<string, string>;
   };
   const range = `^${version}`;
-  if (manifest.dependencies?.['@vuefn/core'] === range) return;
+  if (manifest.dependencies?.['@vuefn/core'] === range) {
+    return;
+  }
   manifest.dependencies = { ...manifest.dependencies, '@vuefn/core': range };
   writeFileSync(template, `${JSON.stringify(manifest, null, 2)}\n`);
 }
@@ -21,7 +23,8 @@ if (import.meta.main) {
   const { version } = JSON.parse(
     readFileSync(join(here, '..', 'packages', 'vuefn', 'package.json'), 'utf8'),
   ) as { version: string };
-  for (const name of readdirSync(templates))
+  for (const name of readdirSync(templates)) {
     syncTemplate(version, join(templates, name, 'package.json'));
+  }
   console.log(`templates: @vuefn/core ^${version}`);
 }

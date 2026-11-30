@@ -37,7 +37,9 @@ async function main() {
     process.stdout.write(`${usage}\n`);
     return;
   }
-  if (positionals.length > 1) throw new Error(usage);
+  if (positionals.length > 1) {
+    throw new Error(usage);
+  }
   const requested = values.template;
   if (requested !== undefined && !isTemplate(requested)) {
     throw new Error(`Unknown template "${requested}". Use ${TEMPLATE_NAMES.join(', ')}.`);
@@ -48,14 +50,18 @@ async function main() {
   if (!directory && !interactive) {
     throw new Error(`${usage}\nPass a directory in non-interactive mode.`);
   }
-  if (interactive) intro('create-vuefn');
+  if (interactive) {
+    intro('create-vuefn');
+  }
   if (!directory) {
     updateSettings({ aliases: { '\x04': 'cancel' } });
     const answer = await text({
       message: 'Project directory',
       placeholder: 'my-app',
       validate: (value) => {
-        if (!value?.trim()) return 'Enter a directory.';
+        if (!value?.trim()) {
+          return 'Enter a directory.';
+        }
         return validateName(basename(resolve(value)));
       },
     });
@@ -111,8 +117,11 @@ async function main() {
   }
   if (git) {
     const code = await run('git', ['init'], target).catch(() => 1);
-    if (code === 0) log.success('Initialized an empty git repository.');
-    else log.warn('git init failed, so the app has no repository.');
+    if (code === 0) {
+      log.success('Initialized an empty git repository.');
+    } else {
+      log.warn('git init failed, so the app has no repository.');
+    }
   }
   let installed = false;
   if (install) {

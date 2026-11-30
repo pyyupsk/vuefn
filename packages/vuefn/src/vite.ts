@@ -46,10 +46,14 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
         await refresh();
       },
       buildStart() {
-        for (const warning of warnings) this.warn(warning);
+        for (const warning of warnings) {
+          this.warn(warning);
+        }
       },
       configEnvironment(name, config) {
-        if (name !== 'ssr' || config.optimizeDeps?.noDiscovery !== false) return;
+        if (name !== 'ssr' || config.optimizeDeps?.noDiscovery !== false) {
+          return;
+        }
         // Vite finds vue/server-renderer during the first SSR request and loads a second Vue mid-request
         return { optimizeDeps: { include: ['vue', 'vue/server-renderer'] } };
       },
@@ -66,7 +70,9 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
         const pages = `${normalizePath(resolve(src, PAGES_DIR))}/`;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const update = (file: string) => {
-          if (!normalizePath(file).startsWith(pages) || !file.endsWith('.vue')) return;
+          if (!normalizePath(file).startsWith(pages) || !file.endsWith('.vue')) {
+            return;
+          }
           clearTimeout(timer);
           timer = setTimeout(() => void run(), 50);
         };
@@ -76,7 +82,9 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
       },
       transform(code, id) {
         const target = routes.get(id);
-        if (target) return pageModule(code, id, target);
+        if (target) {
+          return pageModule(code, id, target);
+        }
       },
     },
     tanstackStart({ ...options, router: { ...options.router, routesDirectory: ROUTES_DIR } }),

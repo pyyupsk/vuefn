@@ -7,6 +7,19 @@
     "perf": "warn"
   },
   "rules": {
+    "curly": ["error", "all"],
+    "import/no-default-export": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../*", "../**"],
+            "message": "Use ./name for the same folder or the @/ alias for anything else."
+          }
+        ]
+      }
+    ],
     "import/first": "error",
     "import/no-cycle": "error",
     "import/no-duplicates": "error",
@@ -86,6 +99,18 @@
     "packages/create/template/**"
   ],
   "overrides": [
+    {
+      "files": ["**/*.config.ts", "packages/vuefn/src/volar.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["apps/playground/**", "scripts/**", "**/*.test.ts"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
     {
       "files": ["scripts/**"],
       "rules": {

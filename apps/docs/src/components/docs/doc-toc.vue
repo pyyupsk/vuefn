@@ -13,13 +13,17 @@ function observe() {
   observer = new IntersectionObserver(
     (entries) => {
       const seen = entries.find((entry) => entry.isIntersecting);
-      if (seen) active.value = seen.target.id;
+      if (seen) {
+        active.value = seen.target.id;
+      }
     },
     { rootMargin: '-80px 0px -70% 0px' },
   );
   for (const heading of props.headings) {
     const el = document.getElementById(heading.id);
-    if (el) observer.observe(el);
+    if (el) {
+      observer.observe(el);
+    }
   }
 }
 

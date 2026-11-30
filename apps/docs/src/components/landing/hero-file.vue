@@ -55,18 +55,24 @@ function pick(index: number) {
 
 function pickId(id: string | undefined) {
   const index = props.files.findIndex((item) => item.id === id);
-  if (index >= 0) pick(index);
+  if (index >= 0) {
+    pick(index);
+  }
 }
 
 function onPoint(event: PointerEvent) {
   const line = (event.target as Element | null)?.closest<HTMLElement>('.line');
   hovered.value = (line?.dataset.where as Where | undefined) ?? '';
-  if (line) cursor.value = [...(line.parentElement?.children ?? [])].indexOf(line) + 1;
+  if (line) {
+    cursor.value = [...(line.parentElement?.children ?? [])].indexOf(line) + 1;
+  }
 }
 
 async function onKey(event: KeyboardEvent) {
   const next = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-  if (!next) return;
+  if (!next) {
+    return;
+  }
   event.preventDefault();
   const list = event.currentTarget as HTMLElement;
   pick((active.value + next + props.files.length) % props.files.length);

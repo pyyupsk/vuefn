@@ -8,11 +8,15 @@ import { groupOf, pageOf } from '@/utils/docs';
 export const route = defineRoute({
   loader: ({ params }) => {
     const page = pageOf(params.slug);
-    if (!page) throw notFound();
+    if (!page) {
+      throw notFound();
+    }
     return { ...page, group: groupOf(page.slug)?.title };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return {};
+    if (!loaderData) {
+      return {};
+    }
     const url = `${SITE_URL}/docs/${loaderData.slug}`;
     return {
       meta: [
@@ -86,7 +90,9 @@ async function onArticleClick(event: MouseEvent) {
   const code = (
     figure?.querySelector('[data-pm-panel]:not([hidden]) pre') ?? figure?.querySelector('pre')
   )?.textContent;
-  if (!button || typeof code !== 'string') return;
+  if (!button || typeof code !== 'string') {
+    return;
+  }
   await copy(code, (on) => (button.textContent = on ? 'Copied' : 'Copy'));
 }
 </script>

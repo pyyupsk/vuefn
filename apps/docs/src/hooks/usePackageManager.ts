@@ -10,7 +10,9 @@ function saved(): Manager {
   // a browser with blocked storage throws instead of returning null
   try {
     const value = globalThis.localStorage?.getItem(STORAGE_KEY);
-    if (isManager(value)) return value;
+    if (isManager(value)) {
+      return value;
+    }
   } catch {}
   return MANAGERS[0];
 }
@@ -38,7 +40,9 @@ export function useManager() {
  */
 export function usePackageManager(root: Readonly<Ref<HTMLElement | null>>, page: () => unknown) {
   function show(manager: Manager) {
-    if (!root.value) return;
+    if (!root.value) {
+      return;
+    }
     for (const tab of root.value.querySelectorAll<HTMLElement>('[data-pm]')) {
       tab.setAttribute('aria-pressed', String(tab.dataset.pm === manager));
     }
@@ -52,7 +56,9 @@ export function usePackageManager(root: Readonly<Ref<HTMLElement | null>>, page:
     show(saved());
     root.value?.addEventListener('click', (event) => {
       const tab = (event.target as Element | null)?.closest<HTMLElement>('[data-pm]');
-      if (isManager(tab?.dataset.pm)) show(tab.dataset.pm);
+      if (isManager(tab?.dataset.pm)) {
+        show(tab.dataset.pm);
+      }
     });
   });
   watch(page, async () => {

@@ -12,7 +12,9 @@ test('serves the landing page as prerendered HTML', async ({ request }) => {
 test('ships no highlighter to the browser', async ({ page }) => {
   const responses: Response[] = [];
   page.on('response', (response) => {
-    if (response.request().resourceType() === 'script') responses.push(response);
+    if (response.request().resourceType() === 'script') {
+      responses.push(response);
+    }
   });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.getByRole('link', { name: 'Read the docs' }).click();

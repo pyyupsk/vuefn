@@ -13,7 +13,9 @@ function headings(md: Markdown) {
     const toc: Heading[] = [];
     const seen = new Map<string, number>();
     state.tokens.forEach((token, index) => {
-      if (token.type !== 'heading_open' || (token.tag !== 'h2' && token.tag !== 'h3')) return;
+      if (token.type !== 'heading_open' || (token.tag !== 'h2' && token.tag !== 'h3')) {
+        return;
+      }
       const text = (state.tokens[index + 1]?.children ?? [])
         .filter((child) => child.type === 'text' || child.type === 'code_inline')
         .map((child) => child.content)
@@ -36,7 +38,9 @@ function card(head: string, body: string) {
 
 function codeBlocks(md: Markdown, highlight: (code: string, lang: string) => string) {
   const fence = md.renderer.rules.fence;
-  if (!fence) return;
+  if (!fence) {
+    return;
+  }
   md.renderer.rules.fence = (tokens, index, options, env, self) => {
     const token = tokens[index];
     const [lang = '', ...rest] = (token?.info ?? '').trim().split(/\s+/);

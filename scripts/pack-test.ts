@@ -63,7 +63,9 @@ if (!vuefn().flat(Infinity).some((p) => p?.name === "vuefn")) throw new Error("v
     const app = join(dir, name);
     const manifest = Bun.file(join(app, 'package.json'));
     const generated = await manifest.json();
-    if (generated.name !== name) throw new Error(`The ${template} starter has an incorrect name`);
+    if (generated.name !== name) {
+      throw new Error(`The ${template} starter has an incorrect name`);
+    }
     if (generated.dependencies['@vuefn/core'] !== `^${version}`) {
       throw new Error(
         `The ${template} starter wants @vuefn/core ${generated.dependencies['@vuefn/core']}, the packed version is ${version}`,

@@ -13,7 +13,9 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 async function runConfig(plugins: ReturnType<typeof vuefn>) {
   const [plugin] = [plugins].flat() as Plugin[];
-  if (typeof plugin?.config !== 'function') return;
+  if (typeof plugin?.config !== 'function') {
+    return;
+  }
   return plugin.config.call({} as never, { root }, { command: 'serve', mode: 'development' });
 }
 
