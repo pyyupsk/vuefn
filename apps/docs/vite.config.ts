@@ -18,7 +18,13 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: 'ssr' }, inspectorPort: false }),
     // posts.html instead of posts/index.html, because Workers assets redirect /posts to /posts/
     vuefn({
-      prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: false },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        autoSubfolderIndex: false,
+        // the .md copies are written by scripts/static-files.ts after the build
+        filter: (page) => !page.path.endsWith('.md'),
+      },
       sitemap: { enabled: true, host: SITE_URL },
       // /docs only redirects to the introduction
       pages: [{ path: '/docs/', sitemap: { exclude: true }, prerender: { enabled: false } }],

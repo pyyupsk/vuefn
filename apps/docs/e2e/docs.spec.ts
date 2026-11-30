@@ -142,6 +142,36 @@ test('moves between pages without a full reload', async ({ page }) => {
   expect(await page.evaluate(() => (window as unknown as { stayed?: boolean }).stayed)).toBe(true);
 });
 
+test('opens the page in Markdown or an AI chat from Copy page', async ({ page }) => {
+  await page.goto('/docs/quick-start');
+  const toggle = page.getByRole('button', { name: 'More ways to use this page' });
+
+  await toggle.click();
+
+  const menu = page.locator('#page-actions');
+  const prompt = encodeURIComponent(
+    `Read ${SITE_URL}/docs/quick-start.md so I can ask questions about it.`,
+  );
+
+  await expect(menu.getByRole('link', { name: /View as Markdown/ })).toHaveAttribute(
+    'href',
+    '/docs/quick-start.md',
+  );
+  await expect(menu.getByRole('link', { name: /Open in Claude/ })).toHaveAttribute(
+    'href',
+    `https://claude.ai/new?q=${prompt}`,
+  );
+  await expect(menu.getByRole('link', { name: /Open in Cursor/ })).toHaveAttribute(
+    'href',
+    `https://cursor.com/link/prompt?text=${prompt}`,
+  );
+
+  await page.keyboard.press('Escape');
+
+  await expect(menu).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
 test('serves the files that crawlers and AI tools read', async ({ request }) => {
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain(`- [Quick start](${SITE_URL}/docs/quick-start.md)`);

@@ -47,9 +47,9 @@ import type { Component } from 'vue';
 import DocPager from '@/components/docs/doc-pager.vue';
 import DocSidebar from '@/components/docs/doc-sidebar.vue';
 import DocToc from '@/components/docs/doc-toc.vue';
+import PageActions from '@/components/docs/page-actions.vue';
 import SiteHeader from '@/components/site/site-header.vue';
 import Container from '@/components/ui/container.vue';
-import CopyButton from '@/components/ui/copy-button.vue';
 import { usePackageManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
 import { neighborsOf, pageMarkdown } from '@/utils/docs';
@@ -129,7 +129,7 @@ async function onArticleClick(event: MouseEvent) {
         <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
           <h1 class="text-4xl font-semibold tracking-tight">{{ page.title }}</h1>
           <div class="flex gap-1.5" data-pagefind-ignore>
-            <CopyButton :text="markdown" label="Copy page" />
+            <PageActions :slug="page.slug" :markdown="markdown" />
             <Link
               v-if="around.prev"
               to="/docs/$slug"
