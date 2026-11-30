@@ -48,6 +48,7 @@ import DocPager from '@/components/docs/doc-pager.vue';
 import DocSidebar from '@/components/docs/doc-sidebar.vue';
 import DocToc from '@/components/docs/doc-toc.vue';
 import SiteHeader from '@/components/site/site-header.vue';
+import Container from '@/components/ui/container.vue';
 import CopyButton from '@/components/ui/copy-button.vue';
 import { usePackageManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
@@ -107,9 +108,7 @@ async function onArticleClick(event: MouseEvent) {
 <template>
   <SiteHeader current="docs" />
 
-  <div
-    class="mx-auto max-w-page px-margin lg:grid lg:grid-cols-docs lg:gap-10 xl:grid-cols-docs-toc"
-  >
+  <Container class="lg:grid lg:grid-cols-docs lg:gap-10 xl:grid-cols-docs-toc">
     <details class="border-b border-border py-3 lg:hidden">
       <summary class="cursor-pointer text-sm font-medium">Menu</summary>
       <DocSidebar class="pt-3" :current="page.slug" />
@@ -161,5 +160,5 @@ async function onArticleClick(event: MouseEvent) {
     <aside class="hidden xl:block">
       <DocToc class="sticky top-header py-10" :headings="doc?.toc ?? []" />
     </aside>
-  </div>
+  </Container>
 </template>

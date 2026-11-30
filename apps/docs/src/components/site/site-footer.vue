@@ -2,14 +2,15 @@
 import { Link } from '@tanstack/vue-router';
 
 import SiteLogo from '@/components/site/site-logo.vue';
+import Container from '@/components/ui/container.vue';
 import { REPO } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
 </script>
 
 <template>
   <footer class="border-t border-border">
-    <div
-      class="mx-auto flex max-w-page flex-col gap-6 px-margin py-10 text-sm text-muted-foreground md:flex-row md:items-center"
+    <Container
+      class="flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center"
     >
       <SiteLogo class="text-foreground" />
       <span>One .vue file per route</span>
@@ -22,6 +23,6 @@ import { FIRST_PAGE } from '@/utils/docs';
         <a class="hover:text-foreground" :href="`${REPO}/releases`">Releases</a>
       </nav>
       <span>MIT, 2026</span>
-    </div>
+    </Container>
   </footer>
 </template>

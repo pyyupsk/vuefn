@@ -4,6 +4,7 @@ import { Link } from '@tanstack/vue-router';
 import SiteLogo from '@/components/site/site-logo.vue';
 import SiteSearch from '@/components/site/site-search.vue';
 import Button from '@/components/ui/button.vue';
+import Container from '@/components/ui/container.vue';
 import { REPO, VERSION } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
 
@@ -14,7 +15,7 @@ defineProps<{ current?: 'docs' }>();
   <header
     class="sticky top-0 z-20 h-header border-b border-border bg-background/80 backdrop-blur-md"
   >
-    <div class="mx-auto flex h-full max-w-page items-center gap-6 px-margin">
+    <Container class="flex h-full items-center gap-6">
       <SiteLogo />
       <span
         class="hidden rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground sm:inline"
@@ -34,6 +35,6 @@ defineProps<{ current?: 'docs' }>();
       <Button class="max-sm:hidden" size="sm" to="/docs/$slug" :params="{ slug: 'quick-start' }"
         >Get started</Button
       >
-    </div>
+    </Container>
   </header>
 </template>

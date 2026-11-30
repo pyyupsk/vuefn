@@ -52,6 +52,7 @@ import TemplatePicker from '@/components/landing/template-picker.vue';
 import SiteFooter from '@/components/site/site-footer.vue';
 import SiteHeader from '@/components/site/site-header.vue';
 import Button from '@/components/ui/button.vue';
+import Container from '@/components/ui/container.vue';
 import SectionHeading from '@/components/ui/section-heading.vue';
 import { API, CLI_FLAGS, CLI_STEPS, FEATURES, PROOF } from '@/content/landing';
 import { VERSION } from '@/content/site';
@@ -64,7 +65,7 @@ const code = route.useLoaderData();
   <SiteHeader />
 
   <main id="main">
-    <section class="mx-auto max-w-page px-margin pt-16 lg:pt-24" aria-labelledby="hero-h">
+    <Container as="section" class="pt-16 lg:pt-24" aria-labelledby="hero-h">
       <div class="flex flex-col items-center text-center">
         <Link
           class="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -95,14 +96,14 @@ const code = route.useLoaderData();
       <div class="mx-auto mt-16 max-w-6xl lg:mt-20">
         <HeroFile :files="HERO_FILES" :html="code.hero" />
       </div>
-    </section>
+    </Container>
 
-    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="features-h">
+    <Container as="section" class="py-section" aria-labelledby="features-h">
       <FeatureGrid :features="FEATURES" />
-    </section>
+    </Container>
 
     <section class="border-y border-border bg-muted/60" aria-labelledby="flow-h">
-      <div class="mx-auto max-w-page px-margin py-section">
+      <Container class="py-section">
         <SectionHeading
           id="flow-h"
           class="max-w-3xl text-balance"
@@ -110,30 +111,30 @@ const code = route.useLoaderData();
           >You write one file. TanStack Start gets a normal route.</SectionHeading
         >
         <FileFlow class="mt-12" />
-      </div>
+      </Container>
     </section>
 
-    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="templates-h">
+    <Container as="section" class="py-section" aria-labelledby="templates-h">
       <TemplatePicker :templates="TEMPLATES" :html="code.templates" />
-    </section>
+    </Container>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="cli-h">
+    <Container as="section" class="pb-section" aria-labelledby="cli-h">
       <CliSteps :steps="CLI_STEPS" />
-    </section>
+    </Container>
 
     <section class="border-y border-border bg-card" aria-labelledby="api-h">
-      <div class="mx-auto max-w-page px-margin py-section">
+      <Container class="py-section">
         <ApiList :rows="API" :flags="CLI_FLAGS" :config="code.config" />
-      </div>
+      </Container>
     </section>
 
-    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="proof-h">
+    <Container as="section" class="py-section" aria-labelledby="proof-h">
       <ProofTiles :items="PROOF" />
-    </section>
+    </Container>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="cta-h">
+    <Container as="section" class="pb-section" aria-labelledby="cta-h">
       <CtaBand />
-    </section>
+    </Container>
   </main>
 
   <SiteFooter />
