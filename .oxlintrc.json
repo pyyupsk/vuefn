@@ -138,6 +138,84 @@
       "rules": {
         "filename/single-dash": "error"
       }
+    },
+    {
+      "files": ["apps/*/src/**"],
+      "rules": {
+        "vue-files/composable-place": "error",
+        "vue-files/component-folder": "error"
+      }
+    },
+    {
+      "files": ["**/src/utils/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "node:fs",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "node:fs/promises",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "node:child_process",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "cloudflare:workers",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "vue",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "@tanstack/vue-router",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              },
+              {
+                "name": "@tanstack/vue-start",
+                "message": "utils/ holds pure functions; I/O goes in lib/.",
+                "allowTypeImports": true
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["../*", "../**"],
+                "message": "Use ./name for the same folder or the @/ alias for anything else."
+              },
+              {
+                "group": [
+                  "@/lib/**",
+                  "@/hooks/**",
+                  "@/components/**",
+                  "#lib/**",
+                  "#hooks/**",
+                  "#components/**"
+                ],
+                "message": "utils/ holds pure functions; it can import only types from other folders.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/src/utils/**/*.test.ts"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
     }
   ],
   "jsPlugins": [
@@ -146,6 +224,7 @@
       "specifier": "eslint-plugin-jsdoc"
     },
     "./tools/oxlint/single-dash-filename.js",
-    "./tools/oxlint/spacing.js"
+    "./tools/oxlint/spacing.js",
+    "./tools/oxlint/vue-files.js"
   ]
 }
