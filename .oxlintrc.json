@@ -216,6 +216,15 @@
       "rules": {
         "no-restricted-imports": "off"
       }
+    },
+    {
+      "files": ["apps/*/src/**"],
+      "rules": {
+        "vue-classes/no-arbitrary-values": "error",
+        "vue-classes/no-raw-colors": "error",
+        "vue-classes/no-inline-styles": "error",
+        "vue-classes/require-static-classes": "error"
+      }
     }
   ],
   "jsPlugins": [
@@ -225,6 +234,7 @@
     },
     "./tools/oxlint/single-dash-filename.js",
     "./tools/oxlint/spacing.js",
-    "./tools/oxlint/vue-files.js"
+    "./tools/oxlint/vue-files.js",
+    "./tools/oxlint/vue-classes.js"
   ]
 }
