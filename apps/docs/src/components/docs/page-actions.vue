@@ -96,7 +96,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onOutside));
       class="flex h-8 cursor-pointer items-center gap-1.5 rounded-l-lg border border-border bg-card px-3 text-xs font-medium transition-colors hover:bg-accent"
       @click="copy(markdown, (on) => (copied = on))"
     >
-      <Codicon name="copy" class="size-3.5" />
+      <Codicon size="sm" name="copy" />
       <span aria-live="polite">{{ copied ? 'Copied' : 'Copy page' }}</span>
     </button>
     <button
@@ -108,11 +108,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onOutside));
       :aria-expanded="open"
       @click="onToggle"
     >
-      <Codicon
-        name="chevron-down"
-        class="size-4 transition-transform"
-        :class="open ? 'rotate-180' : ''"
-      />
+      <Codicon name="chevron-down" class="transition-transform" :class="open ? 'rotate-180' : ''" />
     </button>
 
     <ul
@@ -141,7 +137,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onOutside));
             aria-hidden="true"
             >{{ item.mark }}</span
           >
-          <Codicon v-else-if="item.icon" :name="item.icon" class="mt-0.5 size-4" />
+          <Codicon v-else-if="item.icon" :name="item.icon" class="mt-0.5" />
           <span>
             <span class="block text-sm font-medium">{{ item.label }}</span>
             <span class="block text-xs text-muted-foreground">{{ item.text }}</span>

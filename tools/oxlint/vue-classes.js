@@ -9,6 +9,10 @@ const RAW_COLOR = new RegExp(
   `^(bg|text|border(-[xytrbl])?|fill|stroke|from|via|to|ring|outline|decoration|divide|accent|caret|shadow|placeholder)-((${PALETTE})-\\d+|black|white)(/\\d+)?$`,
 );
 
+// what a caller may set on a shared component: where it sits, not how it looks
+const LAYOUT =
+  /^(m[trblxyse]?-|w-|min-w-|max-w-|(static|fixed|absolute|relative|sticky)$|inset-|top-|right-|bottom-|left-|z-|(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|contents)$|flex-(row|col|wrap|nowrap|none|1|auto|initial)|grow|shrink|basis-|order-|self-|justify-|items-|content-|place-|gap-|grid-cols-|grid-rows-|col-|row-|overflow-|translate-|rotate-|scale-|origin-|transition|duration-|ease-|delay-)/;
+
 const cache = new Map();
 
 // The parts of the template that hold classes or styles, each with its template line.
@@ -23,17 +27,29 @@ function templateOf(filename) {
   // vue sits next to the app, not at the repo root
   const { parse, babelParse, walk } = createRequire(filename)('vue/compiler-sfc');
   const ast = parse(source).descriptor.template?.ast;
-  const parts = { classes: [], dynamic: [], styles: [] };
+  const parts = { classes: [], dynamic: [], styles: [], ui: new Set() };
 
-  const literals = (expression, line) => {
+  // components/ui/* is the shared kit; its files restyle themselves
+  if (!/[\\/]components[\\/]ui[\\/]/.test(filename)) {
+    for (const [, names] of source.matchAll(
+      /import\s+(\{[^}]*\}|\w+)\s+from\s+'@\/components\/ui\//g,
+    )) {
+      names
+        .replace(/[{}]/g, '')
+        .split(',')
+        .forEach((name) => parts.ui.add(name.trim()));
+    }
+  }
+
+  const literals = (expression, line, tag) => {
     walk(babelParse(`(${expression})`, { plugins: ['typescript'] }), {
       enter(node) {
         if (node.type === 'StringLiteral') {
-          parts.classes.push({ text: node.value, line });
+          parts.classes.push({ text: node.value, line, tag });
         }
 
         if (node.type === 'TemplateLiteral') {
-          node.quasis.forEach((q) => parts.classes.push({ text: q.value.cooked, line }));
+          node.quasis.forEach((q) => parts.classes.push({ text: q.value.cooked, line, tag }));
 
           if (node.expressions.length > 0) {
             parts.dynamic.push({ line });
@@ -48,11 +64,11 @@ function templateOf(filename) {
       const line = prop.loc.start.line;
 
       if (prop.type === 6 && prop.name === 'class' && prop.value) {
-        parts.classes.push({ text: prop.value.content, line });
+        parts.classes.push({ text: prop.value.content, line, tag: node.tag });
       } else if (prop.type === 6 && prop.name === 'style') {
         parts.styles.push({ line });
       } else if (prop.type === 7 && prop.name === 'bind' && prop.arg?.content === 'class') {
-        literals(prop.exp.content, line);
+        literals(prop.exp.content, line, node.tag);
       } else if (prop.type === 7 && prop.name === 'bind' && prop.arg?.content === 'style') {
         const object = babelParse(`(${prop.exp.content})`, { plugins: ['typescript'] }).program
           .body[0]?.expression;
@@ -99,15 +115,18 @@ function utilityOf(token) {
 }
 
 function tokens(parts) {
-  return parts.classes.flatMap(({ text, line }) =>
+  return parts.classes.flatMap(({ text, line, tag }) =>
     text
       .split(/\s+/)
       .filter(Boolean)
-      .map((token) => ({ token, utility: utilityOf(token), line })),
+      .map((token) => ({ token, utility: utilityOf(token), line, tag })),
   );
 }
 
 function rule(description, message, find) {
+  // a page with <script> and <script setup> is two programs; report the template once
+  const seen = new WeakSet();
+
   return {
     meta: { type: 'suggestion', docs: { description }, schema: [], messages: { bad: message } },
     create(context) {
@@ -117,7 +136,15 @@ function rule(description, message, find) {
 
       return {
         Program(program) {
-          for (const { line, token } of find(templateOf(context.filename))) {
+          const parts = templateOf(context.filename);
+
+          if (seen.has(parts)) {
+            return;
+          }
+
+          seen.add(parts);
+
+          for (const { line, token } of find(parts)) {
             context.report({
               node: program,
               messageId: 'bad',
@@ -147,6 +174,12 @@ export default {
       'No style attribute; only CSS custom properties may be bound.',
       '{{where}}: move this style into classes; bind only CSS custom properties (--name).',
       (parts) => parts.styles,
+    ),
+    'no-restyle': rule(
+      'Pass a shared component layout classes only; its look comes from its props.',
+      '{{where}}: "{{token}}" restyles a components/ui part; add a prop or variant there instead.',
+      (parts) =>
+        tokens(parts).filter(({ tag, utility }) => parts.ui.has(tag) && !LAYOUT.test(utility)),
     ),
     'require-static-classes': rule(
       'Write whole class names.',

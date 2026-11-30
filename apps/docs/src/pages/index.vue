@@ -65,7 +65,7 @@ const code = route.useLoaderData();
   <SiteHeader />
 
   <main id="main">
-    <Container as="section" class="pt-16 lg:pt-24" aria-labelledby="hero-h">
+    <Container as="section" space="hero" aria-labelledby="hero-h">
       <div class="flex flex-col items-center text-center">
         <Link
           class="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -98,15 +98,16 @@ const code = route.useLoaderData();
       </div>
     </Container>
 
-    <Container as="section" class="py-section" aria-labelledby="features-h">
+    <Container as="section" space="section" aria-labelledby="features-h">
       <FeatureGrid :features="FEATURES" />
     </Container>
 
     <section class="border-y border-border bg-muted/60" aria-labelledby="flow-h">
-      <Container class="py-section">
+      <Container space="section">
         <SectionHeading
           id="flow-h"
-          class="max-w-3xl text-balance"
+          balance
+          class="max-w-3xl"
           lede="vuefn moves the route block into a route file before Start reads the folder. Start then splits the code between the Worker and the browser, as it does for any route."
           >You write one file. TanStack Start gets a normal route.</SectionHeading
         >
@@ -114,25 +115,25 @@ const code = route.useLoaderData();
       </Container>
     </section>
 
-    <Container as="section" class="py-section" aria-labelledby="templates-h">
+    <Container as="section" space="section" aria-labelledby="templates-h">
       <TemplatePicker :templates="TEMPLATES" :html="code.templates" />
     </Container>
 
-    <Container as="section" class="pb-section" aria-labelledby="cli-h">
+    <Container as="section" space="end" aria-labelledby="cli-h">
       <CliSteps :steps="CLI_STEPS" />
     </Container>
 
     <section class="border-y border-border bg-card" aria-labelledby="api-h">
-      <Container class="py-section">
+      <Container space="section">
         <ApiList :rows="API" :flags="CLI_FLAGS" :config="code.config" />
       </Container>
     </section>
 
-    <Container as="section" class="py-section" aria-labelledby="proof-h">
+    <Container as="section" space="section" aria-labelledby="proof-h">
       <ProofTiles :items="PROOF" />
     </Container>
 
-    <Container as="section" class="pb-section" aria-labelledby="cta-h">
+    <Container as="section" space="end" aria-labelledby="cta-h">
       <CtaBand />
     </Container>
   </main>

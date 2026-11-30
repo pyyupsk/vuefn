@@ -13,9 +13,9 @@ defineProps<{ current?: 'docs' }>();
 
 <template>
   <header
-    class="sticky top-0 z-20 h-header border-b border-border bg-background/80 backdrop-blur-md"
+    class="sticky top-0 z-20 flex h-header border-b border-border bg-background/80 backdrop-blur-md"
   >
-    <Container class="flex h-full items-center gap-6">
+    <Container class="flex w-full items-center gap-6">
       <SiteLogo />
       <span
         class="hidden rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground sm:inline"

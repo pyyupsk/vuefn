@@ -109,7 +109,7 @@ async function onKey(event: KeyboardEvent) {
       <span
         class="absolute left-1/2 hidden h-6 w-2/5 max-w-md -translate-x-1/2 items-center justify-center gap-1.5 rounded-md border border-ide-border bg-ide-input text-xs text-ide-muted sm:flex"
         aria-hidden="true"
-        ><Codicon name="search" class="size-3.5" />vuefn</span
+        ><Codicon size="sm" name="search" />vuefn</span
       >
     </div>
 
@@ -128,15 +128,13 @@ async function onKey(event: KeyboardEvent) {
                 ? 'border-ide-accent text-ide-active'
                 : 'border-transparent text-ide-icon'
             "
-            ><Codicon :name="icon" class="size-6"
+            ><Codicon size="lg" :name="icon"
           /></span>
         </span>
         <span class="flex flex-col text-ide-icon">
+          <span class="grid size-12 place-items-center"><Codicon size="lg" name="account" /></span>
           <span class="grid size-12 place-items-center"
-            ><Codicon name="account" class="size-6"
-          /></span>
-          <span class="grid size-12 place-items-center"
-            ><Codicon name="settings-gear" class="size-6"
+            ><Codicon size="lg" name="settings-gear"
           /></span>
         </span>
       </div>
@@ -146,10 +144,10 @@ async function onKey(event: KeyboardEvent) {
         aria-hidden="true"
       >
         <p class="flex h-9 items-center justify-between pr-2 pl-5 text-ide-label">
-          EXPLORER<Codicon name="ellipsis" class="size-4" />
+          EXPLORER<Codicon name="ellipsis" />
         </p>
         <p class="flex h-5.5 items-center gap-0.5 pl-0.5 text-ide-label font-bold">
-          <Codicon name="chevron-down" class="size-4" />VUEFN
+          <Codicon name="chevron-down" />VUEFN
         </p>
         <div
           v-for="row in TREE"
@@ -163,7 +161,7 @@ async function onKey(event: KeyboardEvent) {
           :style="{ '--indent': `${row.depth * 8 + (row.folder ? 4 : 24)}px` }"
           @click="pickId(row.file)"
         >
-          <Codicon v-if="row.folder" name="chevron-down" class="-mr-1 size-4" />
+          <Codicon v-if="row.folder" name="chevron-down" class="-mr-1" />
           <FileIcon :name="row.name" :folder="row.folder" />
           <span class="truncate">{{ row.name }}</span>
         </div>
@@ -197,19 +195,19 @@ async function onKey(event: KeyboardEvent) {
             >
               <FileIcon :name="item.name" />
               {{ item.name }}
-              <Codicon
-                name="close"
-                class="size-4 rounded"
+              <span
+                class="rounded"
                 :class="index === active ? '' : 'opacity-0 group-hover:opacity-100'"
-              />
+                ><Codicon name="close"
+              /></span>
             </button>
           </div>
           <span
             class="hidden flex-1 items-center justify-end gap-3 border-b border-ide-border pr-3 text-ide-icon sm:flex"
             aria-hidden="true"
           >
-            <Codicon name="split-horizontal" class="size-4" />
-            <Codicon name="ellipsis" class="size-4" />
+            <Codicon name="split-horizontal" />
+            <Codicon name="ellipsis" />
           </span>
         </div>
 
@@ -218,7 +216,7 @@ async function onKey(event: KeyboardEvent) {
           aria-hidden="true"
         >
           <template v-for="part in file?.folder.split('/')" :key="part">
-            {{ part }}<Codicon name="chevron-right" class="size-4" />
+            {{ part }}<Codicon name="chevron-right" />
           </template>
           <FileIcon :name="file?.name ?? ''" class="mr-1" />{{ file?.name }}
         </p>
@@ -249,16 +247,13 @@ async function onKey(event: KeyboardEvent) {
       <span
         class="flex min-h-6 items-center self-stretch bg-ide-accent px-2.5 text-ide-bright"
         aria-hidden="true"
-        ><Codicon name="remote" class="size-4"
+        ><Codicon name="remote"
       /></span>
       <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
-        ><Codicon name="source-control" class="size-3.5" />main</span
+        ><Codicon size="sm" name="source-control" />main</span
       >
       <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
-        ><Codicon name="error" class="size-3.5" />0<Codicon
-          name="warning"
-          class="ml-1 size-3.5"
-        />0</span
+        ><Codicon size="sm" name="error" />0<Codicon size="sm" name="warning" class="ml-1" />0</span
       >
       <span class="min-w-0 flex-1 py-1 sm:truncate" aria-live="polite">{{ readout }}</span>
       <span class="hidden gap-3 xl:flex" aria-hidden="true">
@@ -278,7 +273,7 @@ async function onKey(event: KeyboardEvent) {
           >Both</span
         >
       </span>
-      <Codicon name="bell" class="hidden size-3.5 sm:block" />
+      <Codicon size="sm" name="bell" class="hidden sm:block" />
     </figcaption>
   </figure>
 </template>

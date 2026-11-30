@@ -8,10 +8,8 @@ import { FIRST_PAGE } from '@/utils/docs';
 </script>
 
 <template>
-  <footer class="border-t border-border">
-    <Container
-      class="flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center"
-    >
+  <footer class="border-t border-border py-10 text-sm text-muted-foreground">
+    <Container class="flex flex-col gap-6 md:flex-row md:items-center">
       <SiteLogo class="text-foreground" />
       <span>One .vue file per route</span>
       <nav class="flex gap-5 md:ml-auto" aria-label="Footer">

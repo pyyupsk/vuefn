@@ -43,7 +43,7 @@ const { manager } = useManager();
         >
           <i class="size-1.5 rounded-full bg-brand-400" />{{ VERSION }} · MIT
         </p>
-        <SectionHeading id="cta-h" class="mt-6 max-w-xl text-balance"
+        <SectionHeading id="cta-h" balance class="mt-6 max-w-xl"
           >Start with a side project, and open an issue when something breaks.</SectionHeading
         >
         <div class="mt-9 flex flex-wrap gap-3">

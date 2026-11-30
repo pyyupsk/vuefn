@@ -7,7 +7,7 @@ import { FIRST_PAGE } from '@/utils/docs';
 
 <template>
   <SiteHeader />
-  <Container as="main" class="flex flex-col items-start py-section" id="main">
+  <Container as="main" space="section" class="flex flex-col items-start" id="main">
     <p class="font-mono text-sm text-muted-foreground">404</p>
     <h1 class="mt-3 text-section font-semibold tracking-tight">This page does not exist</h1>
     <p class="mt-3 max-w-lede text-muted-foreground">
