@@ -23,13 +23,13 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
-    "eslint-plugin-jsdoc": "^65.5.2",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2008",
-    "vitest": "^5.1.1"
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint-plugin-jsdoc": "^65.5.7",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "vitest": "^5.1.2"
   },
   "packageManager": "bun@1.4.5"
 }
