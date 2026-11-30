@@ -75,6 +75,15 @@ describe('generateRoutes', () => {
     expect(found.size).toBe(0);
   });
 
+  it('keeps the route of a page while an editor saves it empty', async () => {
+    write('about.vue', page('/about'));
+    await generateRoutes(root, src);
+    write('about.vue');
+    const { routes: found } = await generateRoutes(root, src);
+    expect(existsSync(join(routes, 'about.ts'))).toBe(true);
+    expect(found.size).toBe(1);
+  });
+
   it('removes the route file of a page that moved or was deleted', async () => {
     write('posts/about.vue', page('/posts/about'));
     await generateRoutes(root, src);

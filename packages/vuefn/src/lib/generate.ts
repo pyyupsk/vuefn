@@ -25,8 +25,12 @@ export async function generateRoutes(
     const target = routeFileFor(src, page);
     const source = readFileSync(page, 'utf8');
 
-    // an editor writes the file empty before it writes the new text
+    // an editor writes the file empty before it writes the new text, so keep the last route file
     if (source.trim() === '') {
+      if (existsSync(target)) {
+        routes.set(page, target);
+      }
+
       continue;
     }
 
