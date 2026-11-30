@@ -10,7 +10,7 @@
     "build": "bun run --filter './packages/*' build",
     "changeset": "changeset",
     "dev": "bun run --filter './apps/*' dev",
-    "format": "oxfmt .",
+    "format": "oxlint . && oxfmt .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint .",
     "test": "vitest run",

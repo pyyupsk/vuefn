@@ -26,7 +26,7 @@ bun run test:coverage # run the tests with a coverage report in coverage/
 bun run test:pack     # pack both packages, create a Workers app, build and type-check it
 bun run test:e2e      # build both apps, run them on workerd and Node, then test live page edits in vite dev
 bun run lint          # oxlint, type-aware
-bun run format        # oxfmt
+bun run format        # oxlint, then oxfmt; it stops when lint fails
 bun run typecheck     # build, then type-check the package and the playground with vue-tsc
 ```
 
@@ -93,7 +93,7 @@ The block must be a real `.ts` file before TanStack Start reads it. A `createSer
 
 ## Conventions
 
-- Lint and format: [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter), with the same rules as GeoThai/npm-packages.
+- Lint and format: [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter). The rules for Vue files are in `tools/oxlint/`. oxfmt puts every closing tag on its own line, so text that touches an element can gain or lose a space. `bun run format` runs oxlint first, and the `no-bare-text` rule stops it at those places.
 - Folders: pure functions go in `utils/`, code that reads or writes files goes in `lib/`.
 - Tests: put `*.test.ts` next to the file it tests.
 - JSDoc with an `@example` on every export of `index.ts` and `vite.ts`. Other files have comments only where the code cannot say why.
@@ -108,7 +108,7 @@ The block must be a real `.ts` file before TanStack Start reads it. A `createSer
 1. Fork the repo and create a branch from `main`.
 2. Make your change.
 3. Add or update tests. Make sure that `bun run test` passes.
-4. Run `bun run format`, `bun run lint` and `bun run typecheck`.
+4. Run `bun run format` (it runs the lint first) and `bun run typecheck`.
 5. If you changed the package files or the build, run `bun run test:pack`. If you changed how pages render, run `bun run test:e2e`. The first time, install Chromium with `bunx playwright install chromium` in `apps/playground`.
 6. Commit with a Conventional Commits message.
 7. Open a pull request against `main`.
