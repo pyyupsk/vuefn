@@ -17,7 +17,7 @@
   "dependencies": {
     "@shikijs/langs": "^4.6.0",
     "@tanstack/vue-router": "^1.170.42",
-    "@tanstack/vue-start": "^1.169.7",
+    "@tanstack/vue-start": "^1.170.0",
     "@vuefn/core": "workspace:*",
     "shiki": "^4.6.0",
     "vue": "^3.5.46"

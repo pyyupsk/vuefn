@@ -291,7 +291,7 @@ export default defineConfig({
 
 /** Each row with the Simple Icons logo in src/assets/logos; Volar has none of its own, so it shows Vue's. */
 export const PROOF: readonly (readonly [name: string, what: string, logo: string])[] = [
-  ['TanStack Start', '~1.169 does the routing and server functions', 'tanstack'],
+  ['TanStack Start', '~1.170 does the routing and server functions', 'tanstack'],
   ['Vue 3.5', 'renders the page', 'vuedotjs'],
   ['Vite 8', 'builds it', 'vite'],
   ['Cloudflare Workers', 'workerd runs in every browser test', 'cloudflareworkers'],
