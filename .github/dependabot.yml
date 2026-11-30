@@ -19,3 +19,6 @@ updates:
     ignore:
       # the Html fix in packages/vuefn/src/utils/html.ts fits one @tanstack/vue-router version, and the peer range moves with it
       - dependency-name: '@tanstack/*'
+      # vue-tsc 3 does not run on TypeScript 7 yet
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
