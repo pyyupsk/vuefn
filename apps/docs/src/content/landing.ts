@@ -289,17 +289,18 @@ export default defineConfig({
 });
 `;
 
-export const PROOF: readonly (readonly [string, string])[] = [
-  ['TanStack Start', '~1.169 does the routing and server functions'],
-  ['Vue 3.5', 'renders the page'],
-  ['Vite 8', 'builds it'],
-  ['Cloudflare Workers', 'workerd runs in every browser test'],
-  ['Node with srvx', 'a second example app'],
-  ['Unit and browser tests', 'on every push'],
-  ['Node 22 and 24', 'packed tarballs installed in CI'],
-  ['Volar', 'types defineRoute without a path'],
-  ['TypeScript 6', 'vue-tsc 3 does not run on 7 yet'],
-  ['MIT', 'no runtime of its own'],
+/** Each row with the Simple Icons logo in src/assets/logos; Volar has none of its own, so it shows Vue's. */
+export const PROOF: readonly (readonly [name: string, what: string, logo: string])[] = [
+  ['TanStack Start', '~1.169 does the routing and server functions', 'tanstack'],
+  ['Vue 3.5', 'renders the page', 'vuedotjs'],
+  ['Vite 8', 'builds it', 'vite'],
+  ['Cloudflare Workers', 'workerd runs in every browser test', 'cloudflareworkers'],
+  ['Node with srvx', 'a second example app', 'nodedotjs'],
+  ['Unit and browser tests', 'on every push', 'vitest'],
+  ['Node 22 and 24', 'packed tarballs installed in CI', 'nodedotjs'],
+  ['Volar', 'types defineRoute without a path', 'vuedotjs'],
+  ['TypeScript 6', 'vue-tsc 3 does not run on 7 yet', 'typescript'],
+  ['MIT', 'no runtime of its own', 'opensourceinitiative'],
 ];
 
 export type Feature = Readonly<{
