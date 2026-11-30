@@ -49,6 +49,7 @@ import DocSidebar from '@/components/docs/doc-sidebar.vue';
 import DocToc from '@/components/docs/doc-toc.vue';
 import PageActions from '@/components/docs/page-actions.vue';
 import SiteHeader from '@/components/site/site-header.vue';
+import Codicon from '@/components/ui/codicon.vue';
 import Container from '@/components/ui/container.vue';
 import { usePackageManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
@@ -122,9 +123,9 @@ async function onArticleClick(event: MouseEvent) {
 
     <main id="main" class="min-w-0 py-8 lg:py-10">
       <div class="mx-auto max-w-3xl" data-pagefind-body>
-        <p class="text-sm text-muted-foreground" data-pagefind-ignore>
+        <p class="flex items-center gap-1 text-sm text-muted-foreground" data-pagefind-ignore>
           <span>{{ page.group }}</span>
-          <span class="mx-1.5" aria-hidden="true">›</span>
+          <Codicon name="chevron-right" size="sm" />
           <span class="text-foreground">{{ page.title }}</span>
         </p>
         <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
@@ -138,7 +139,7 @@ async function onArticleClick(event: MouseEvent) {
               class="grid size-8 place-items-center rounded-lg border border-border bg-card transition-colors hover:bg-accent"
               :aria-label="`Previous: ${around.prev.title}`"
             >
-              ‹
+              <Codicon name="chevron-left" />
             </Link>
             <Link
               v-if="around.next"
@@ -147,7 +148,7 @@ async function onArticleClick(event: MouseEvent) {
               class="grid size-8 place-items-center rounded-lg border border-border bg-card transition-colors hover:bg-accent"
               :aria-label="`Next: ${around.next.title}`"
             >
-              ›
+              <Codicon name="chevron-right" />
             </Link>
           </div>
         </div>
