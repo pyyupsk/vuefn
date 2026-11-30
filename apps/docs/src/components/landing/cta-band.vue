@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button.vue';
+import { LinkButton } from '@/components/ui/link-button';
 import SectionHeading from '@/components/ui/section-heading.vue';
 import { REPO, VERSION } from '@/content/site';
 import { useManager } from '@/hooks/usePackageManager';
@@ -46,7 +47,9 @@ const { manager } = useManager();
           >Start with a side project, and open an issue when something breaks.</SectionHeading
         >
         <div class="mt-9 flex flex-wrap gap-3">
-          <Button to="/docs/$slug" :params="{ slug: 'quick-start' }">Read the quick start</Button>
+          <LinkButton to="/docs/$slug" :params="{ slug: 'quick-start' }"
+            >Read the quick start</LinkButton
+          >
           <Button variant="inverse" :href="`${REPO}/issues`">Open an issue</Button>
         </div>
       </div>
