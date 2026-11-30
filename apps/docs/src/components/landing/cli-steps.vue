@@ -3,10 +3,6 @@ import PmSwitch from '@/components/landing/pm-switch.vue';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
 
-defineProps<{ steps: readonly { title: string; text: string; screen: string }[] }>();
-
-const { manager } = useManager();
-
 // the ANSI colours of @clack/prompts, from the marks in CLI_STEPS
 const STYLES: Record<string, string> = {
   g: 'text-code-muted-foreground',
@@ -15,6 +11,10 @@ const STYLES: Record<string, string> = {
   d: 'opacity-60',
   i: 'bg-code-foreground text-code',
 };
+
+defineProps<{ steps: readonly { title: string; text: string; screen: string }[] }>();
+
+const { manager } = useManager();
 
 /** The screen as styled parts, with each command, after a prompt or an indent, in the chosen package manager. */
 function screenFor(screen: string) {

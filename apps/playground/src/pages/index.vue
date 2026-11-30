@@ -19,6 +19,7 @@ import { Link } from '@tanstack/vue-router';
 import { ref } from 'vue';
 
 const data = route.useLoaderData();
+
 const latest = ref(data.value.at);
 
 async function askAgain() {

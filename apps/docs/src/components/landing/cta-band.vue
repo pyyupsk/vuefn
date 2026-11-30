@@ -5,14 +5,14 @@ import { REPO, VERSION } from '@/content/site';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
 
-const { manager } = useManager();
-
 // every starter has the dev and deploy scripts
 const STEPS = [
   ['npm create vuefn@latest', 'make the app'],
   ['npm run dev', 'start Vite on workerd'],
   ['npm run deploy', 'ship it to Cloudflare Workers'],
 ] as const;
+
+const { manager } = useManager();
 </script>
 
 <template>

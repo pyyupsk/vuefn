@@ -13,6 +13,7 @@ export const route = defineRoute('/', {
 import { ref } from 'vue';
 
 const runtime = route.useLoaderData();
+
 const again = ref('');
 
 async function askAgain() {

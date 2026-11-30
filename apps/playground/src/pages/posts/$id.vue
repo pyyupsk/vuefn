@@ -31,9 +31,10 @@ export const route = defineRoute({
 </script>
 
 <script setup lang="ts">
+const total = posts.length;
+
 const params = route.useParams();
 const data = route.useLoaderData();
-const total = posts.length;
 </script>
 
 <template>

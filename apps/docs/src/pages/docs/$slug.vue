@@ -66,18 +66,18 @@ const sources = import.meta.glob<string>('/src/content/docs/*.md', {
 
 const router = useRouter();
 const page = route.useLoaderData();
-const doc = computed(() => docs[`/src/content/docs/${page.value.slug}.md`]);
-const around = computed(() => neighborsOf(page.value.slug));
 
 const copied = ref(false);
+const article = useTemplateRef<HTMLElement>('article');
+usePackageManager(article, () => page.value.slug);
+
+const doc = computed(() => docs[`/src/content/docs/${page.value.slug}.md`]);
+const around = computed(() => neighborsOf(page.value.slug));
 
 async function copyPage() {
   const source = sources[`/src/content/docs/${page.value.slug}.md`] ?? '';
   await copy(pageMarkdown(page.value, source), (on) => (copied.value = on));
 }
-
-const article = useTemplateRef<HTMLElement>('article');
-usePackageManager(article, () => page.value.slug);
 
 // the links and the copy buttons come from the Markdown, so one listener handles them
 async function onArticleClick(event: MouseEvent) {

@@ -6,6 +6,7 @@ import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 type Result = { url: string; title: string; excerpt: string };
 
 const router = useRouter();
+
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
 const query = ref('');
 const results = ref<Result[]>([]);
@@ -35,6 +36,22 @@ function open() {
   void load();
 }
 
+function onKey(event: KeyboardEvent) {
+  if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+    event.preventDefault();
+    open();
+  }
+}
+
+async function go(url = results.value[0]?.url) {
+  if (!url) {
+    return;
+  }
+
+  dialog.value?.close();
+  await router.navigate({ href: url });
+}
+
 watch(query, async (text) => {
   const search = await load();
 
@@ -59,22 +76,6 @@ watch(query, async (text) => {
   }));
   status.value = 'idle';
 });
-
-function onKey(event: KeyboardEvent) {
-  if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
-    event.preventDefault();
-    open();
-  }
-}
-
-async function go(url = results.value[0]?.url) {
-  if (!url) {
-    return;
-  }
-
-  dialog.value?.close();
-  await router.navigate({ href: url });
-}
 
 onMounted(() => window.addEventListener('keydown', onKey));
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey));

@@ -8,8 +8,9 @@ import { forManager } from '@/utils/package-manager';
 
 const { manager } = useManager();
 
-const command = computed(() => forManager('npm create vuefn@latest', manager.value));
 const copied = ref(false);
+
+const command = computed(() => forManager('npm create vuefn@latest', manager.value));
 </script>
 
 <template>

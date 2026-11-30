@@ -1,12 +1,12 @@
 <script setup lang="ts">
-defineProps<{ items: readonly (readonly [string, string, string])[] }>();
-
 // Simple Icons (CC0), drawn in the text colour so every logo reads on the light ground
 const LOGOS = import.meta.glob<string>('/src/assets/logos/*.svg', {
   eager: true,
   query: '?raw',
   import: 'default',
 });
+
+defineProps<{ items: readonly (readonly [string, string, string])[] }>();
 </script>
 
 <template>
