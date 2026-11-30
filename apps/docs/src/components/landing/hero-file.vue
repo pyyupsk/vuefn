@@ -83,9 +83,9 @@ async function onKey(event: KeyboardEvent) {
   >
     <div class="relative flex h-9 items-center border-b border-ide-border bg-ide-chrome px-3.5">
       <span class="flex gap-2" aria-hidden="true">
-        <i class="size-3 rounded-full bg-[#ff5f57]" />
-        <i class="size-3 rounded-full bg-[#febc2e]" />
-        <i class="size-3 rounded-full bg-[#28c840]" />
+        <i class="size-3 rounded-full bg-ide-close" />
+        <i class="size-3 rounded-full bg-ide-minimize" />
+        <i class="size-3 rounded-full bg-ide-zoom" />
       </span>
       <span
         class="absolute left-1/2 hidden h-6 w-2/5 max-w-md -translate-x-1/2 items-center justify-center gap-1.5 rounded-md border border-ide-border bg-ide-input text-xs text-ide-muted sm:flex"
@@ -126,22 +126,22 @@ async function onKey(event: KeyboardEvent) {
         class="hidden w-56 flex-none border-r border-ide-border bg-ide-chrome lg:block"
         aria-hidden="true"
       >
-        <p class="flex h-9 items-center justify-between pr-2 pl-5 text-[11px]">
+        <p class="flex h-9 items-center justify-between pr-2 pl-5 text-ide-label">
           EXPLORER<Codicon name="ellipsis" class="size-4" />
         </p>
-        <p class="flex h-5.5 items-center gap-0.5 pl-0.5 text-[11px] font-bold">
+        <p class="flex h-5.5 items-center gap-0.5 pl-0.5 text-ide-label font-bold">
           <Codicon name="chevron-down" class="size-4" />VUEFN
         </p>
         <div
           v-for="row in TREE"
           :key="row.name + row.depth"
-          class="flex h-5.5 items-center gap-1.5 pr-2 whitespace-nowrap"
+          class="flex h-5.5 items-center gap-1.5 pr-2 pl-(--indent) whitespace-nowrap"
           :class="[
             row.file === file?.id ? 'bg-ide-selection' : '',
             row.file && row.file !== file?.id ? 'cursor-pointer hover:bg-ide-hover' : '',
             row.ignored ? 'text-ide-ignored' : '',
           ]"
-          :style="{ paddingLeft: `${row.depth * 8 + (row.folder ? 4 : 24)}px` }"
+          :style="{ '--indent': `${row.depth * 8 + (row.folder ? 4 : 24)}px` }"
           @click="pickId(row.file)"
         >
           <Codicon v-if="row.folder" name="chevron-down" class="-mr-1 size-4" />
@@ -171,7 +171,7 @@ async function onKey(event: KeyboardEvent) {
               class="group flex flex-none cursor-pointer items-center gap-1.5 border-t border-r border-r-ide-border pr-2 pl-3 whitespace-nowrap"
               :class="
                 index === active
-                  ? 'border-t-ide-accent bg-ide-editor text-white'
+                  ? 'border-t-ide-accent bg-ide-editor text-ide-bright'
                   : 'border-b border-t-transparent border-b-ide-border text-ide-muted'
               "
               @click="pick(index)"
@@ -228,7 +228,7 @@ async function onKey(event: KeyboardEvent) {
       class="flex min-h-6 flex-wrap items-center gap-x-3 border-t border-ide-border bg-ide-chrome pr-3 text-xs"
     >
       <span
-        class="flex min-h-6 items-center self-stretch bg-ide-accent px-2.5 text-white"
+        class="flex min-h-6 items-center self-stretch bg-ide-accent px-2.5 text-ide-bright"
         aria-hidden="true"
         ><Codicon name="remote" class="size-4"
       /></span>

@@ -17,16 +17,10 @@ const STEPS = [
 
 <template>
   <div class="relative overflow-hidden rounded-3xl bg-foreground text-background">
-    <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,color-mix(in_oklab,var(--color-brand-500)_30%,transparent),transparent_55%)]"
-      aria-hidden="true"
-    />
-    <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(color-mix(in_oklab,var(--color-background)_12%,transparent)_1px,transparent_1px)] bg-size-[22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      aria-hidden="true"
-    />
+    <div class="pointer-events-none absolute inset-0 bg-glow" aria-hidden="true" />
+    <div class="pointer-events-none absolute inset-0 bg-dots" aria-hidden="true" />
     <svg
-      class="pointer-events-none absolute -right-16 -bottom-24 size-[26rem] text-background/5"
+      class="pointer-events-none absolute -right-16 -bottom-24 size-104 text-background/5"
       viewBox="0 0 256 256"
       aria-hidden="true"
     >

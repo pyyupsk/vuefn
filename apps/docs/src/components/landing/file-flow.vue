@@ -28,7 +28,7 @@ const RUNS = [
 </script>
 
 <template>
-  <ol class="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1.15fr] lg:items-stretch">
+  <ol class="grid gap-4 lg:grid-cols-flow lg:items-stretch">
     <li class="flex flex-col rounded-2xl border border-border bg-card p-6">
       <p class="font-mono text-xs text-muted-foreground">You write</p>
       <p class="mt-2 font-mono text-sm font-medium">src/pages/posts/$id.vue</p>
@@ -37,11 +37,7 @@ const RUNS = [
           v-for="part in PAGE_PARTS"
           :key="part.tag"
           class="flex items-baseline justify-between gap-3 rounded-lg border-l-2 bg-muted px-3 py-2"
-          :class="
-            part.where === 'both'
-              ? 'border-worker shadow-[inset_2px_0_var(--color-browser)]'
-              : 'border-browser'
-          "
+          :class="part.where === 'both' ? 'border-worker shadow-edge-browser' : 'border-browser'"
         >
           <code class="font-mono text-snippet">{{ part.tag }}</code>
           <span class="text-right text-sm text-muted-foreground">{{ part.what }}</span>

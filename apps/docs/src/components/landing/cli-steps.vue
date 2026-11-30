@@ -10,7 +10,7 @@ const { manager } = useManager();
 // the ANSI colours of @clack/prompts, from the marks in CLI_STEPS
 const STYLES: Record<string, string> = {
   g: 'text-code-muted-foreground',
-  c: 'text-cyan-400',
+  c: 'text-code-cyan',
   G: 'text-brand-400',
   d: 'opacity-60',
   i: 'bg-code-foreground text-code',

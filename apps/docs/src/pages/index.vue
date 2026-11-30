@@ -75,10 +75,7 @@ const code = route.useLoaderData();
           >
           TanStack Start for Vue on Cloudflare →
         </Link>
-        <h1
-          id="hero-h"
-          class="mt-8 text-[clamp(3rem,1.4rem+5.2vw,6rem)] leading-[0.95] font-semibold tracking-display"
-        >
+        <h1 id="hero-h" class="mt-8 text-display font-semibold tracking-display">
           One .vue file<br /><span class="text-muted-foreground">per route.</span>
         </h1>
         <p class="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
