@@ -29,7 +29,7 @@
       "devDependencies": {
         "@cloudflare/vite-plugin": "^1.70.1",
         "@playwright/test": "^1.65.1",
-        "@pyyupsk/vite-fonts": "^0.4.1",
+        "@pyyupsk/vite-fonts": "^0.4.2",
         "@tailwindcss/vite": "^4.3.5",
         "@vitejs/plugin-vue": "^6.0.11",
         "package-manager-detector": "^1.9.0",
@@ -118,9 +118,6 @@
         "vue": "^3.5.0",
       },
     },
-  },
-  "patchedDependencies": {
-    "@pyyupsk/vite-fonts@0.4.1": "patches/@pyyupsk%2Fvite-fonts@0.4.1.patch",
   },
   "packages": {
     "@andrewbranch/untar.js": ["@andrewbranch/untar.js@1.0.4", "", {}, "sha512-pVXSwPsLuw8IGLo2Di0EaOfsk+ntVvpkk942J/sHYIkwvtKUakEcPh7HBgZ6tuimgzKSEHgCvO4XgQ05DEbwDw=="],
@@ -523,7 +520,7 @@
 
     "@publint/pack": ["@publint/pack@0.1.7", "", { "dependencies": { "tinyexec": "^1.3.0" } }, "sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g=="],
 
-    "@pyyupsk/vite-fonts": ["@pyyupsk/vite-fonts@0.4.1", "", { "dependencies": { "citty": "^0.2.2", "consola": "^3.4.2", "fontkit": "^2.0.4" }, "peerDependencies": { "astro": ">=3.5.0", "typescript": "^5", "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["astro"], "bin": { "vite-fonts": "dist/cli/index.js" } }, "sha512-MKknB8zJ0GB3YJ76lzHgu2op0q5TsVKZVPu97lWnhiuqfhaRVM3MJ50Leiq6uIbz3wxNNCNDe5QdTPx8xAi9lA=="],
+    "@pyyupsk/vite-fonts": ["@pyyupsk/vite-fonts@0.4.2", "", { "dependencies": { "citty": "^0.2.2", "consola": "^3.4.2", "fontkit": "^2.0.4" }, "peerDependencies": { "astro": ">=3.5.0", "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["astro"], "bin": { "vite-fonts": "dist/cli/index.js" } }, "sha512-z6v4pPsj9hT+JipAXyO1AXn1CBdCcoTJQ56Hb1UejUkBzVyLf1xnmGC1tQdX+9CSKyCrnHw921hWofwFaimT2Q=="],
 
     "@quansync/fs": ["@quansync/fs@1.1.0", "", { "dependencies": { "quansync": "^1.0.0" } }, "sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg=="],
 
