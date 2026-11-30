@@ -38,7 +38,7 @@ body:
   - type: input
     id: core
     attributes:
-      label: "@vuefn/core version"
+      label: '@vuefn/core version'
       placeholder: 0.1.0
     validations:
       required: true
@@ -47,7 +47,7 @@ body:
     id: tanstack
     attributes:
       label: TanStack and Vite versions
-      placeholder: "@tanstack/vue-start 1.169.4, @tanstack/vue-router 1.170.42, vite 8.3.8"
+      placeholder: '@tanstack/vue-start 1.169.4, @tanstack/vue-router 1.170.42, vite 8.3.8'
     validations:
       required: true
 
