@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-issue-forms.json
+name: Bug report
+description: Something in vuefn or create-vuefn does not work as the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open and closed issues first. The [limits page](https://vuefn.fasu.dev/docs/limits) lists what vuefn does not do yet.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest page or app that shows the bug. A link to a repo is best.
+      placeholder: |
+        1. npm create vuefn@latest -- --template minimal
+        2. Add src/pages/posts/$id.vue with ...
+        3. Run npm run dev and open /posts/1
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: The error from the terminal or the browser console. It is formatted as code for you.
+      render: shell
+
+  - type: input
+    id: core
+    attributes:
+      label: "@vuefn/core version"
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: tanstack
+    attributes:
+      label: TanStack and Vite versions
+      placeholder: "@tanstack/vue-start 1.169.4, @tanstack/vue-router 1.170.42, vite 8.3.8"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it fails
+      multiple: true
+      options:
+        - vite dev
+        - vite build
+        - Cloudflare Workers (deployed)
+        - Node
+        - create-vuefn
+        - Type checking (vue-tsc or the editor)
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Package manager, Node and OS
+      placeholder: bun 1.4.5, Node 24.22.1, macOS 15
+    validations:
+      required: true

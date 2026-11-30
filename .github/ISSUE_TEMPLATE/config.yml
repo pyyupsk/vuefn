@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-issue-config.json
+blank_issues_enabled: false
+contact_links:
+  - name: Docs
+    url: https://vuefn.fasu.dev/docs/introduction
+    about: Read how vuefn works before you open an issue.
+  - name: Security vulnerability
+    url: https://github.com/pyyupsk/vuefn/security/advisories/new
+    about: Report a vulnerability in private, not in a public issue.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-issue-forms.json
+name: Feature request
+description: Ask for something vuefn does not do yet
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        vuefn only moves the route block into a route file. Routing, loaders and server functions come from TanStack Start, so a request for those belongs in [TanStack/router](https://github.com/TanStack/router/issues).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you want to do, and what stops you today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How you would like it to work. A short page example helps.
+      render: vue
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+      description: Workarounds you use now, if any.
