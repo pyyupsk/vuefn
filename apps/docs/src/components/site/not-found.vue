@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { Link } from '@tanstack/vue-router';
-
 import SiteHeader from '@/components/site/site-header.vue';
+import Button from '@/components/ui/button.vue';
 import { FIRST_PAGE } from '@/utils/docs';
 </script>
 
@@ -14,17 +13,8 @@ import { FIRST_PAGE } from '@/utils/docs';
       The link may be old, or the page moved. The docs have every page in the sidebar.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <Link
-        class="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
-        to="/docs/$slug"
-        :params="{ slug: FIRST_PAGE }"
-        >Open the docs</Link
-      >
-      <Link
-        class="inline-flex h-11 items-center rounded-full border border-border bg-card px-5 font-medium transition hover:bg-accent active:scale-98"
-        to="/"
-        >Home</Link
-      >
+      <Button size="md" to="/docs/$slug" :params="{ slug: FIRST_PAGE }">Open the docs</Button>
+      <Button variant="secondary" size="md" to="/">Home</Button>
     </div>
   </main>
 </template>

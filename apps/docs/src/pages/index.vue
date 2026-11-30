@@ -51,6 +51,7 @@ import ProofTiles from '@/components/landing/proof-tiles.vue';
 import TemplatePicker from '@/components/landing/template-picker.vue';
 import SiteFooter from '@/components/site/site-footer.vue';
 import SiteHeader from '@/components/site/site-header.vue';
+import Button from '@/components/ui/button.vue';
 import { API, CLI_FLAGS, CLI_STEPS, FEATURES, PROOF } from '@/content/landing';
 import { VERSION } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
@@ -83,17 +84,9 @@ const code = route.useLoaderData();
           TanStack Start route that runs on Cloudflare Workers.
         </p>
         <div class="mt-9 flex flex-wrap justify-center gap-3">
-          <Link
-            class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
-            to="/docs/$slug"
-            :params="{ slug: 'quick-start' }"
-            >Get started</Link
-          >
-          <Link
-            class="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 font-medium transition hover:bg-accent active:scale-98"
-            to="/docs/$slug"
-            :params="{ slug: FIRST_PAGE }"
-            >Read the docs</Link
+          <Button to="/docs/$slug" :params="{ slug: 'quick-start' }">Get started</Button>
+          <Button variant="secondary" to="/docs/$slug" :params="{ slug: FIRST_PAGE }"
+            >Read the docs</Button
           >
         </div>
         <InstallBox class="mx-auto mt-8 w-full text-left" />

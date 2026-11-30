@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@tanstack/vue-router';
-
+import Button from '@/components/ui/button.vue';
 import { REPO, VERSION } from '@/content/site';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
@@ -49,17 +48,8 @@ const { manager } = useManager();
           Start with a side project, and open an issue when something breaks.
         </h2>
         <div class="mt-9 flex flex-wrap gap-3">
-          <Link
-            class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
-            to="/docs/$slug"
-            :params="{ slug: 'quick-start' }"
-            >Read the quick start</Link
-          >
-          <a
-            class="inline-flex h-12 items-center rounded-full border border-background/25 px-6 font-medium transition hover:bg-background/10 active:scale-98"
-            :href="`${REPO}/issues`"
-            >Open an issue</a
-          >
+          <Button to="/docs/$slug" :params="{ slug: 'quick-start' }">Read the quick start</Button>
+          <Button variant="inverse" :href="`${REPO}/issues`">Open an issue</Button>
         </div>
       </div>
 

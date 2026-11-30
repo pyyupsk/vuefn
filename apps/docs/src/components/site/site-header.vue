@@ -3,6 +3,7 @@ import { Link } from '@tanstack/vue-router';
 
 import SiteLogo from '@/components/site/site-logo.vue';
 import SiteSearch from '@/components/site/site-search.vue';
+import Button from '@/components/ui/button.vue';
 import { REPO, VERSION } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
 
@@ -30,11 +31,8 @@ defineProps<{ current?: 'docs' }>();
         <a class="transition-colors hover:text-foreground" :href="REPO">GitHub</a>
       </nav>
       <SiteSearch class="ml-auto" />
-      <Link
-        class="hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98 sm:inline-flex"
-        to="/docs/$slug"
-        :params="{ slug: 'quick-start' }"
-        >Get started</Link
+      <Button class="max-sm:hidden" size="sm" to="/docs/$slug" :params="{ slug: 'quick-start' }"
+        >Get started</Button
       >
     </div>
   </header>
