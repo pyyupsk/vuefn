@@ -81,3 +81,17 @@ test('hydrates without console errors on a phone', async ({ browser }) => {
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('shows every command in the chosen package manager', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'pnpm', exact: true }).click();
+  await expect(page.getByText('pnpm create vuefn my-app --template minimal')).toBeVisible();
+  await expect(page.getByText('$ pnpm create vuefn', { exact: false })).toBeVisible();
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.getByRole('button', { name: 'pnpm', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.goto('/docs/quick-start');
+  await expect(page.locator('[data-pm="pnpm"]').first()).toHaveAttribute('aria-pressed', 'true');
+});

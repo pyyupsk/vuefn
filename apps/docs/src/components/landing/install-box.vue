@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 
+import { useManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
 import { MANAGERS, forManager } from '@/utils/package-manager';
-import type { Manager } from '@/utils/package-manager';
 
-const manager = ref<Manager>(MANAGERS[0]);
+const { manager, pick } = useManager();
+
 const command = computed(() => forManager('npm create vuefn@latest', manager.value));
 const copied = ref(false);
 </script>
@@ -19,7 +20,7 @@ const copied = ref(false);
         type="button"
         :aria-pressed="name === manager"
         class="-mb-px cursor-pointer border-b-2 border-transparent px-2.5 pt-1 pb-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-foreground aria-pressed:text-foreground"
-        @click="manager = name"
+        @click="pick(name)"
       >
         {{ name }}
       </button>

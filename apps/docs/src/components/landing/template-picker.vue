@@ -2,11 +2,18 @@
 import { computed, ref } from 'vue';
 
 import type { Template } from '@/content/landing';
+import { useManager } from '@/hooks/usePackageManager';
+import { forManager } from '@/utils/package-manager';
 
 const props = defineProps<{ templates: readonly Template[]; html: readonly string[] }>();
 
+const { manager } = useManager();
+
 const active = ref(0);
 const template = computed(() => props.templates[active.value]);
+const command = computed(() =>
+  forManager(`npm create vuefn@latest my-app -- --template ${template.value?.name}`, manager.value),
+);
 </script>
 
 <template>
@@ -51,9 +58,8 @@ const template = computed(() => props.templates[active.value]);
         </ul>
         <code
           class="mt-auto block max-w-full overflow-x-auto rounded-xl bg-muted px-4 py-3 font-mono text-sm whitespace-nowrap"
+          >{{ command }}</code
         >
-          npm create vuefn@latest my-app -- --template {{ template?.name }}
-        </code>
       </div>
       <figure class="flex min-w-0 flex-col bg-code lg:col-span-7">
         <figcaption

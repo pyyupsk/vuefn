@@ -1,4 +1,4 @@
-import { nextTick, onMounted, watch } from 'vue';
+import { nextTick, onMounted, readonly, ref, watch } from 'vue';
 import type { Ref } from 'vue';
 
 import { MANAGERS, isManager } from '@/utils/package-manager';
@@ -15,6 +15,22 @@ function saved(): Manager {
   return MANAGERS[0];
 }
 
+// one choice for the whole site; the server always renders npm, and the saved one comes in after mount
+const chosen = ref<Manager>(MANAGERS[0]);
+
+function pick(manager: Manager) {
+  chosen.value = manager;
+  try {
+    globalThis.localStorage?.setItem(STORAGE_KEY, manager);
+  } catch {}
+}
+
+/** The chosen package manager for commands that a component renders itself, and a way to change it. */
+export function useManager() {
+  onMounted(() => (chosen.value = saved()));
+  return { manager: readonly(chosen), pick };
+}
+
 /**
  * Shows the chosen package manager in every command block under `root`, and remembers it.
  * The Markdown renders each block with npm first, so the saved choice is applied after mount
@@ -29,9 +45,7 @@ export function usePackageManager(root: Readonly<Ref<HTMLElement | null>>, page:
     for (const panel of root.value.querySelectorAll<HTMLElement>('[data-pm-panel]')) {
       panel.hidden = panel.dataset.pmPanel !== manager;
     }
-    try {
-      globalThis.localStorage?.setItem(STORAGE_KEY, manager);
-    } catch {}
+    pick(manager);
   }
 
   onMounted(() => {

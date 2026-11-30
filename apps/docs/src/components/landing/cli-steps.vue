@@ -1,5 +1,21 @@
 <script setup lang="ts">
+import { useManager } from '@/hooks/usePackageManager';
+import { forManager } from '@/utils/package-manager';
+
 defineProps<{ steps: readonly { title: string; text: string; screen: string }[] }>();
+
+const { manager } = useManager();
+
+/** The screen with each command, after a prompt or an indent, in the chosen package manager. */
+function screenFor(screen: string) {
+  return screen
+    .split('\n')
+    .map((text) => {
+      const [, lead = '', command = ''] = /^(\$ |\s*)(.*)$/.exec(text) ?? [];
+      return lead + forManager(command, manager.value);
+    })
+    .join('\n');
+}
 </script>
 
 <template>
@@ -22,7 +38,7 @@ defineProps<{ steps: readonly { title: string; text: string; screen: string }[] 
         <p class="mt-2 pl-10 text-muted-foreground">{{ step.text }}</p>
         <pre
           class="mt-5 flex-1 overflow-x-auto rounded-2xl bg-code px-5 py-4 font-mono text-xs leading-6 text-code-foreground"
-          >{{ step.screen }}</pre>
+          >{{ screenFor(step.screen) }}</pre>
       </li>
     </ol>
   </div>
