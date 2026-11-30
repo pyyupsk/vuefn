@@ -11,7 +11,9 @@ defineProps<{
 <template>
   <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-6">
-      <h2 id="api-h" class="text-section font-semibold tracking-tight">The whole API</h2>
+      <h2 id="api-h" class="text-section leading-tight font-semibold tracking-display">
+        The whole API
+      </h2>
       <ul
         class="mt-8 overflow-hidden rounded-2xl border border-border bg-card"
         aria-label="Exports"

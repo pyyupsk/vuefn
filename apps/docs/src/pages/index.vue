@@ -40,6 +40,7 @@ import { Link } from '@tanstack/vue-router';
 
 import ApiList from '@/components/landing/api-list.vue';
 import CliSteps from '@/components/landing/cli-steps.vue';
+import FileFlow from '@/components/landing/file-flow.vue';
 import HeroFile from '@/components/landing/hero-file.vue';
 import InstallBox from '@/components/landing/install-box.vue';
 import ProofTiles from '@/components/landing/proof-tiles.vue';
@@ -57,11 +58,8 @@ const code = route.useLoaderData();
   <SiteHeader />
 
   <main id="main">
-    <section
-      class="mx-auto grid max-w-page grid-cols-1 items-center gap-12 px-margin pt-16 pb-section lg:grid-cols-12 lg:pt-24"
-      aria-labelledby="hero-h"
-    >
-      <div class="lg:col-span-5">
+    <section class="mx-auto max-w-page px-margin pt-16 lg:pt-24" aria-labelledby="hero-h">
+      <div class="flex flex-col items-center text-center">
         <Link
           class="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
           to="/docs/$slug"
@@ -73,53 +71,69 @@ const code = route.useLoaderData();
           >
           TanStack Start for Vue on Cloudflare →
         </Link>
-        <h1 id="hero-h" class="mt-6 text-display leading-none font-semibold tracking-display">
+        <h1
+          id="hero-h"
+          class="mt-8 text-[clamp(3rem,1.4rem+5.2vw,6rem)] leading-[0.95] font-semibold tracking-display"
+        >
           One .vue file<br /><span class="text-muted-foreground">per route.</span>
         </h1>
-        <p class="mt-6 max-w-lede text-lg text-muted-foreground">
+        <p class="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
           The loader, the server functions and the page live in one file. vuefn turns it into a
           TanStack Start route that runs on Cloudflare Workers.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
           <Link
-            class="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
+            class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
             to="/docs/$slug"
             :params="{ slug: 'quick-start' }"
             >Get started</Link
           >
           <Link
-            class="inline-flex h-11 items-center rounded-full border border-border bg-card px-5 font-medium transition hover:bg-accent active:scale-98"
+            class="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 font-medium transition hover:bg-accent active:scale-98"
             to="/docs/$slug"
             :params="{ slug: FIRST_PAGE }"
             >Read the docs</Link
           >
         </div>
-        <InstallBox class="mt-8" />
+        <InstallBox class="mx-auto mt-8 w-full text-left" />
       </div>
-      <div class="min-w-0 lg:col-span-7">
+      <div class="mx-auto mt-16 max-w-6xl lg:mt-20">
         <HeroFile :files="HERO_FILES" :html="code.hero" />
       </div>
     </section>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="features-h">
+    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="features-h">
       <h2 id="features-h" class="sr-only">What you get</h2>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         <li
           v-for="feature in FEATURES"
           :key="feature.title"
-          class="flex flex-col rounded-2xl border border-border bg-card p-6"
+          class="flex flex-col border-t border-foreground pt-5"
         >
-          <h3 class="font-medium">{{ feature.title }}</h3>
-          <p class="mt-2 text-sm text-muted-foreground">{{ feature.text }}</p>
-          <code
-            class="mt-auto self-start rounded-lg bg-muted px-2 py-1 pt-1 font-mono text-xs text-muted-foreground"
-            >{{ feature.code }}</code
-          >
+          <h3 class="text-lg font-medium">{{ feature.title }}</h3>
+          <p class="mt-2 text-muted-foreground">{{ feature.text }}</p>
+          <code class="mt-4 self-start font-mono text-sm text-brand-700">{{ feature.code }}</code>
         </li>
       </ul>
     </section>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="templates-h">
+    <section class="border-y border-border bg-muted/60" aria-labelledby="flow-h">
+      <div class="mx-auto max-w-page px-margin py-section">
+        <h2
+          id="flow-h"
+          class="max-w-3xl text-section text-balance leading-tight font-semibold tracking-display"
+        >
+          You write one file. TanStack Start gets a normal route.
+        </h2>
+        <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
+          vuefn moves the route block into a route file before Start reads the folder. Start then
+          splits the code between the Worker and the browser, as it does for any route.
+        </p>
+        <FileFlow class="mt-12" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="templates-h">
       <TemplatePicker :templates="TEMPLATES" :html="code.templates" />
     </section>
 
@@ -127,29 +141,36 @@ const code = route.useLoaderData();
       <CliSteps :steps="CLI_STEPS" />
     </section>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="api-h">
-      <ApiList :rows="API" :flags="CLI_FLAGS" :config="code.config" />
+    <section class="border-y border-border bg-card" aria-labelledby="api-h">
+      <div class="mx-auto max-w-page px-margin py-section">
+        <ApiList :rows="API" :flags="CLI_FLAGS" :config="code.config" />
+      </div>
     </section>
 
-    <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="proof-h">
+    <section class="mx-auto max-w-page px-margin py-section" aria-labelledby="proof-h">
       <ProofTiles :items="PROOF" />
     </section>
 
     <section class="mx-auto max-w-page px-margin pb-section" aria-labelledby="cta-h">
-      <div class="rounded-3xl bg-foreground px-8 py-14 text-background md:px-14">
-        <h2 id="cta-h" class="max-w-xl text-section leading-tight font-semibold tracking-tight">
+      <div
+        class="flex flex-col items-center rounded-3xl bg-foreground px-8 py-20 text-center text-background md:px-14"
+      >
+        <h2
+          id="cta-h"
+          class="max-w-2xl text-section text-balance leading-tight font-semibold tracking-display"
+        >
           vuefn is {{ VERSION }}. Start with a side project, and open an issue when something
           breaks.
         </h2>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
           <Link
-            class="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
+            class="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
             to="/docs/$slug"
             :params="{ slug: 'quick-start' }"
             >Read the quick start</Link
           >
           <a
-            class="inline-flex h-11 items-center rounded-full border border-background/25 px-5 font-medium transition hover:bg-background/10 active:scale-98"
+            class="inline-flex h-12 items-center rounded-full border border-background/25 px-6 font-medium transition hover:bg-background/10 active:scale-98"
             :href="`${REPO}/issues`"
             >Open an issue</a
           >

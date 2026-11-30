@@ -1,43 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
-const props = defineProps<{ steps: readonly { title: string; text: string; screen: string }[] }>();
-
-const active = ref(0);
+defineProps<{ steps: readonly { title: string; text: string; screen: string }[] }>();
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-    <div class="lg:col-span-5">
-      <h2 id="cli-h" class="text-section font-semibold tracking-tight">From zero to a page</h2>
-      <ol class="mt-8 space-y-2">
-        <li v-for="(step, index) in steps" :key="step.title">
-          <button
-            type="button"
-            :aria-pressed="index === active"
-            class="w-full cursor-pointer rounded-xl border border-transparent p-4 text-left transition-colors hover:bg-card aria-pressed:border-border aria-pressed:bg-card"
-            @click="active = index"
+  <div>
+    <h2 id="cli-h" class="text-section leading-tight font-semibold tracking-display">
+      From zero to a page
+    </h2>
+    <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
+      The CLI makes the app, and Vite runs it on workerd from the first page.
+    </p>
+    <ol class="mt-12 grid gap-6 lg:grid-cols-3">
+      <li v-for="(step, index) in steps" :key="step.title" class="flex flex-col">
+        <p class="flex items-baseline gap-3">
+          <span
+            class="grid size-7 flex-none place-items-center rounded-full border border-border bg-card font-mono text-xs"
+            >{{ index + 1 }}</span
           >
-            <span class="flex items-baseline gap-3">
-              <span class="font-mono text-xs text-muted-foreground">{{ index + 1 }}</span>
-              <span class="font-medium">{{ step.title }}</span>
-            </span>
-            <span class="mt-1 block pl-6 text-sm text-muted-foreground">{{ step.text }}</span>
-          </button>
-        </li>
-      </ol>
-    </div>
-    <div class="lg:col-span-7">
-      <div class="overflow-hidden rounded-2xl bg-code shadow-2xl shadow-foreground/15">
-        <div class="flex h-10 items-center gap-1.5 border-b border-code-border bg-code-header px-4">
-          <i v-for="dot in 3" :key="dot" class="size-2.5 rounded-full bg-code-border" />
-          <span class="ml-3 font-mono text-xs text-code-muted-foreground">Terminal</span>
-        </div>
+          <span class="text-lg font-medium">{{ step.title }}</span>
+        </p>
+        <p class="mt-2 pl-10 text-muted-foreground">{{ step.text }}</p>
         <pre
-          class="min-h-80 overflow-x-auto px-5 py-4 font-mono text-xs leading-6 text-code-foreground"
-          aria-live="polite"
-          >{{ props.steps[active]?.screen }}</pre>
-      </div>
-    </div>
+          class="mt-5 flex-1 overflow-x-auto rounded-2xl bg-code px-5 py-4 font-mono text-xs leading-6 text-code-foreground"
+          >{{ step.screen }}</pre>
+      </li>
+    </ol>
   </div>
 </template>

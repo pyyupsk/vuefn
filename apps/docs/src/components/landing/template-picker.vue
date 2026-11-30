@@ -10,46 +10,36 @@ const template = computed(() => props.templates[active.value]);
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-    <div class="lg:col-span-5">
-      <h2 id="templates-h" class="text-section font-semibold tracking-tight">
-        Start from a template
-      </h2>
-      <p class="mt-3 max-w-lede text-muted-foreground">
-        The CLI asks which one you want and can install the dependencies for you.
-      </p>
-      <div class="mt-8 inline-flex rounded-full border border-border bg-card p-1">
+  <div>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 id="templates-h" class="text-section leading-tight font-semibold tracking-display">
+          Start from a template
+        </h2>
+        <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
+          The CLI asks which one you want and can install the dependencies for you.
+        </p>
+      </div>
+      <div class="inline-flex rounded-full border border-border bg-card p-1">
         <button
           v-for="(item, index) in templates"
           :key="item.name"
           type="button"
           :aria-pressed="index === active"
-          class="cursor-pointer rounded-full px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+          class="h-9 cursor-pointer rounded-full px-5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
           @click="active = index"
         >
           {{ item.name }}
         </button>
       </div>
-      <p class="mt-6 max-w-lede">{{ template?.description }}</p>
-      <code
-        class="mt-4 block max-w-full overflow-x-auto rounded-xl border border-border bg-card px-4 py-3 font-mono text-sm whitespace-nowrap"
-      >
-        npm create vuefn@latest my-app -- --template {{ template?.name }}
-      </code>
     </div>
-    <Transition
-      enter-active-class="transition duration-200 ease-soft"
-      leave-active-class="transition duration-150"
-      enter-from-class="translate-y-2 opacity-0"
-      leave-to-class="opacity-0"
-      mode="out-in"
+    <div
+      class="mt-10 grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12"
     >
-      <div
-        :key="template?.name"
-        class="overflow-hidden rounded-2xl border border-border bg-card lg:col-span-7"
-      >
+      <div class="flex min-w-0 flex-col gap-6 p-6 lg:col-span-5 lg:p-8">
+        <p class="text-lg">{{ template?.description }}</p>
         <ul
-          class="space-y-1 border-b border-border px-5 py-4 text-sm text-muted-foreground"
+          class="space-y-2 text-sm text-muted-foreground"
           :aria-label="`Files in the ${template?.name} template`"
         >
           <li v-for="[path, why, main] in template?.files" :key="path" class="flex gap-3">
@@ -59,11 +49,23 @@ const template = computed(() => props.templates[active.value]);
             <span>{{ why }}</span>
           </li>
         </ul>
+        <code
+          class="mt-auto block max-w-full overflow-x-auto rounded-xl bg-muted px-4 py-3 font-mono text-sm whitespace-nowrap"
+        >
+          npm create vuefn@latest my-app -- --template {{ template?.name }}
+        </code>
+      </div>
+      <figure class="flex min-w-0 flex-col bg-code lg:col-span-7">
+        <figcaption
+          class="border-b border-code-border px-6 py-3 font-mono text-xs text-code-muted-foreground"
+        >
+          {{ template?.files.find(([, , main]) => main)?.[0] }}
+        </figcaption>
         <div
-          class="code-plain min-h-60 bg-code px-5 py-4 font-mono text-xs leading-6"
+          class="code-plain flex flex-1 flex-col justify-center px-6 py-6 font-mono text-snippet leading-7"
           v-html="html[active]"
         />
-      </div>
-    </Transition>
+      </figure>
+    </div>
   </div>
 </template>
