@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SectionHeading from '@/components/ui/section-heading.vue';
 // Simple Icons (CC0), drawn in the text colour so every logo reads on the light ground
 const LOGOS = import.meta.glob<string>('/src/assets/logos/*.svg', {
   eager: true,
@@ -12,12 +13,11 @@ defineProps<{ items: readonly (readonly [string, string, string])[] }>();
 <template>
   <div class="grid gap-10 lg:grid-cols-12">
     <div class="lg:col-span-4">
-      <h2 id="proof-h" class="text-section leading-tight font-semibold tracking-display">
-        Built on, tested with
-      </h2>
-      <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
-        vuefn adds one transform. The rest is software you already know.
-      </p>
+      <SectionHeading
+        id="proof-h"
+        lede="vuefn adds one transform. The rest is software you already know."
+        >Built on, tested with</SectionHeading
+      >
     </div>
     <dl class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
       <div

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/card.vue';
+import SectionHeading from '@/components/ui/section-heading.vue';
 import type { Feature } from '@/content/landing';
 
 defineProps<{ features: readonly Feature[] }>();
@@ -7,9 +8,7 @@ defineProps<{ features: readonly Feature[] }>();
 
 <template>
   <div>
-    <h2 id="features-h" class="text-section leading-tight font-semibold tracking-display">
-      What one file gives you
-    </h2>
+    <SectionHeading id="features-h">What one file gives you</SectionHeading>
     <ul class="mt-12 grid gap-4 md:grid-cols-2">
       <Card
         v-for="feature in features"

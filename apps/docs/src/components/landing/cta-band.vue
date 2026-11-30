@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button.vue';
+import SectionHeading from '@/components/ui/section-heading.vue';
 import { REPO, VERSION } from '@/content/site';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
@@ -41,12 +42,9 @@ const { manager } = useManager();
         >
           <i class="size-1.5 rounded-full bg-brand-400" />{{ VERSION }} · MIT
         </p>
-        <h2
-          id="cta-h"
-          class="mt-6 max-w-xl text-section leading-tight font-semibold tracking-display text-balance"
+        <SectionHeading id="cta-h" class="mt-6 max-w-xl text-balance"
+          >Start with a side project, and open an issue when something breaks.</SectionHeading
         >
-          Start with a side project, and open an issue when something breaks.
-        </h2>
         <div class="mt-9 flex flex-wrap gap-3">
           <Button to="/docs/$slug" :params="{ slug: 'quick-start' }">Read the quick start</Button>
           <Button variant="inverse" :href="`${REPO}/issues`">Open an issue</Button>

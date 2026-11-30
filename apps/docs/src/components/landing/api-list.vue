@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/card.vue';
+import SectionHeading from '@/components/ui/section-heading.vue';
 import type { ApiRow } from '@/content/landing';
 
 defineProps<{
@@ -11,9 +12,7 @@ defineProps<{
 
 <template>
   <div>
-    <h2 id="api-h" class="text-section leading-tight font-semibold tracking-display">
-      The whole API
-    </h2>
+    <SectionHeading id="api-h">The whole API</SectionHeading>
     <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-6">
         <Card as="ul" padding="none" class="overflow-hidden" aria-label="Exports">

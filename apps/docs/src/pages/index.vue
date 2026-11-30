@@ -52,6 +52,7 @@ import TemplatePicker from '@/components/landing/template-picker.vue';
 import SiteFooter from '@/components/site/site-footer.vue';
 import SiteHeader from '@/components/site/site-header.vue';
 import Button from '@/components/ui/button.vue';
+import SectionHeading from '@/components/ui/section-heading.vue';
 import { API, CLI_FLAGS, CLI_STEPS, FEATURES, PROOF } from '@/content/landing';
 import { VERSION } from '@/content/site';
 import { FIRST_PAGE } from '@/utils/docs';
@@ -102,16 +103,12 @@ const code = route.useLoaderData();
 
     <section class="border-y border-border bg-muted/60" aria-labelledby="flow-h">
       <div class="mx-auto max-w-page px-margin py-section">
-        <h2
+        <SectionHeading
           id="flow-h"
-          class="max-w-3xl text-section leading-tight font-semibold tracking-display text-balance"
+          class="max-w-3xl text-balance"
+          lede="vuefn moves the route block into a route file before Start reads the folder. Start then splits the code between the Worker and the browser, as it does for any route."
+          >You write one file. TanStack Start gets a normal route.</SectionHeading
         >
-          You write one file. TanStack Start gets a normal route.
-        </h2>
-        <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
-          vuefn moves the route block into a route file before Start reads the folder. Start then
-          splits the code between the Worker and the browser, as it does for any route.
-        </p>
         <FileFlow class="mt-12" />
       </div>
     </section>

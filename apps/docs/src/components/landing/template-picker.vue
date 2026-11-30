@@ -2,6 +2,7 @@
 import FileIcon from '@/components/landing/file-icon.vue';
 import PmSwitch from '@/components/landing/pm-switch.vue';
 import Card from '@/components/ui/card.vue';
+import SectionHeading from '@/components/ui/section-heading.vue';
 import type { Template } from '@/content/landing';
 import { useManager } from '@/hooks/usePackageManager';
 import { forManager } from '@/utils/package-manager';
@@ -17,12 +18,11 @@ function command(name: string) {
 
 <template>
   <div>
-    <h2 id="templates-h" class="text-section leading-tight font-semibold tracking-display">
-      Start from a template
-    </h2>
-    <p class="mt-4 max-w-lede text-lg text-pretty text-muted-foreground">
-      The CLI asks which one you want and can install the dependencies for you.
-    </p>
+    <SectionHeading
+      id="templates-h"
+      lede="The CLI asks which one you want and can install the dependencies for you."
+      >Start from a template</SectionHeading
+    >
     <PmSwitch class="mt-6" />
     <ul class="mt-12 grid gap-4 lg:grid-cols-3">
       <Card
