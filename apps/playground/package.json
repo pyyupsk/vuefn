@@ -21,7 +21,7 @@
     "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.11",
     "pinia": "^4.1.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.166.0"
