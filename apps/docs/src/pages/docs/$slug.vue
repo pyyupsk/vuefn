@@ -41,13 +41,14 @@ export const route = defineRoute({
 
 <script setup lang="ts">
 import { Link, useRouter } from '@tanstack/vue-router';
-import { computed, ref, useTemplateRef } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import type { Component } from 'vue';
 
 import DocPager from '@/components/docs/doc-pager.vue';
 import DocSidebar from '@/components/docs/doc-sidebar.vue';
 import DocToc from '@/components/docs/doc-toc.vue';
 import SiteHeader from '@/components/site/site-header.vue';
+import CopyButton from '@/components/ui/copy-button.vue';
 import { usePackageManager } from '@/hooks/usePackageManager';
 import { copy } from '@/utils/copy';
 import { neighborsOf, pageMarkdown } from '@/utils/docs';
@@ -67,17 +68,14 @@ const sources = import.meta.glob<string>('/src/content/docs/*.md', {
 const router = useRouter();
 const page = route.useLoaderData();
 
-const copied = ref(false);
 const article = useTemplateRef<HTMLElement>('article');
 usePackageManager(article, () => page.value.slug);
 
 const doc = computed(() => docs[`/src/content/docs/${page.value.slug}.md`]);
 const around = computed(() => neighborsOf(page.value.slug));
-
-async function copyPage() {
-  const source = sources[`/src/content/docs/${page.value.slug}.md`] ?? '';
-  await copy(pageMarkdown(page.value, source), (on) => (copied.value = on));
-}
+const markdown = computed(() =>
+  pageMarkdown(page.value, sources[`/src/content/docs/${page.value.slug}.md`] ?? ''),
+);
 
 // the links and the copy buttons come from the Markdown, so one listener handles them
 async function onArticleClick(event: MouseEvent) {
@@ -132,13 +130,7 @@ async function onArticleClick(event: MouseEvent) {
         <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
           <h1 class="text-4xl font-semibold tracking-tight">{{ page.title }}</h1>
           <div class="flex gap-1.5" data-pagefind-ignore>
-            <button
-              type="button"
-              class="h-8 cursor-pointer rounded-lg border border-border bg-card px-3 text-xs font-medium transition-colors hover:bg-accent"
-              @click="copyPage"
-            >
-              <span aria-live="polite">{{ copied ? 'Copied' : 'Copy page' }}</span>
-            </button>
+            <CopyButton :text="markdown" label="Copy page" />
             <Link
               v-if="around.prev"
               to="/docs/$slug"
