@@ -73,13 +73,21 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
         // the watcher gives native paths, with backslashes on Windows
         const pages = `${normalizePath(resolve(src, PAGES_DIR))}/`;
         let timer: ReturnType<typeof setTimeout> | undefined;
+        // one refresh at a time, or a slow older one writes its routes over a newer one
+        let queue = Promise.resolve();
         const update = (file: string) => {
           if (!normalizePath(file).startsWith(pages) || !file.endsWith('.vue')) {
             return;
           }
 
           clearTimeout(timer);
-          timer = setTimeout(() => void run(), 50);
+          timer = setTimeout(() => {
+            const previous = queue;
+            queue = (async () => {
+              await previous;
+              await run();
+            })();
+          }, 50);
         };
         server.watcher.on('add', update);
         server.watcher.on('change', update);
