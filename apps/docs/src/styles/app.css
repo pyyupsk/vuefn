@@ -37,8 +37,29 @@
   --color-code-line-number: #5f5f68;
   --color-code-active-foreground: #fafafa;
 
+  /* VS Code Dark Modern, for the editor frame of the landing hero */
+  --color-ide-editor: #1f1f1f;
+  --color-ide-chrome: #181818;
+  --color-ide-border: #2b2b2b;
+  --color-ide-input: #222222;
+  --color-ide-foreground: #cccccc;
+  --color-ide-muted: #9d9d9d;
+  --color-ide-active: #d7d7d7;
+  --color-ide-icon: #868686;
+  --color-ide-ignored: #8c8c8c;
+  --color-ide-breadcrumb: #a9a9a9;
+  --color-ide-line-number: #6e7681;
+  --color-ide-selection: #37373d;
+  --color-ide-hover: #2a2d2e;
+  --color-ide-accent: #0078d4;
+
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
+
+  /* the fonts VS Code uses on macOS, Windows and Linux */
+  --font-ide:
+    -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', Ubuntu, 'Droid Sans', sans-serif;
+  --font-ide-mono: Menlo, Monaco, Consolas, 'Droid Sans Mono', 'Courier New', monospace;
 
   --text-body: 0.9375rem;
   --text-heading: 1.375rem;
@@ -57,10 +78,6 @@
   --spacing-header: 4rem;
 
   --ease-soft: cubic-bezier(0.24, 1, 0.4, 1);
-}
-
-@utility grid-cols-editor {
-  grid-template-columns: 13rem 1fr;
 }
 
 @utility grid-cols-docs {
@@ -95,32 +112,57 @@
 @layer components {
   /* Shiki writes one span.line per line; these style its output, which has no classes of ours */
   .code-lines pre {
-    @apply bg-transparent!;
     counter-reset: line;
   }
 
   .code-lines .line {
-    @apply inline-block w-full border-l-2 border-transparent pr-4 transition-opacity;
+    @apply inline-block w-full pr-4 transition-opacity;
   }
 
+  /* the line number, then a 3px gutter mark where VS Code draws its git changes */
   .code-lines .line::before {
-    @apply inline-block w-10 pr-3.5 text-right text-code-line-number;
+    @apply mr-4 inline-block w-15 border-r-3 border-transparent pr-5 text-right text-ide-line-number;
     counter-increment: line;
     content: counter(line);
   }
 
-  .code-lines [data-where='worker'] {
-    @apply border-worker bg-worker/6;
+  .code-lines .line:hover::before {
+    @apply text-ide-foreground;
   }
 
-  /* a line that runs in both places gets the two marks side by side */
+  .code-lines [data-where='worker']::before {
+    @apply border-worker;
+  }
+
+  .code-lines [data-where='browser']::before {
+    @apply border-browser;
+  }
+
+  /* a line that runs in both places gets the two marks in one bar */
+  .code-lines [data-where='both']::before {
+    border-image: linear-gradient(var(--color-worker) 50%, var(--color-browser) 50%) 1;
+  }
+
+  .code-lines [data-where='worker'] {
+    @apply bg-worker/5;
+  }
+
   .code-lines [data-where='both'] {
-    @apply border-worker bg-worker/6;
-    box-shadow: inset 2px 0 var(--color-browser);
+    @apply bg-worker/5;
   }
 
   .code-lines [data-where='browser'] {
-    @apply border-browser bg-browser/6;
+    @apply bg-browser/5;
+  }
+
+  /* the minimap draws the same lines at a tenth of their size */
+  .code-minimap pre {
+    @apply origin-top-left scale-10 font-ide-mono text-snippet leading-5;
+    width: 1000%;
+  }
+
+  .code-minimap .line {
+    @apply block;
   }
 
   [data-hover='worker'] .code-lines .line:not([data-where='worker']),
@@ -130,7 +172,7 @@
   }
 
   .code-plain pre {
-    @apply overflow-x-auto bg-transparent!;
+    @apply overflow-x-auto;
   }
 
   /* Markdown pages render plain HTML, so the doc styles target elements */
@@ -223,7 +265,7 @@
   }
 
   .code-block pre {
-    @apply overflow-x-auto bg-transparent! px-4 py-3.5 font-mono text-snippet leading-6;
+    @apply overflow-x-auto px-4 py-3.5 font-mono text-snippet leading-6;
   }
 
   /* Steps: every h2 of a page with `steps: true` gets a number on a line down the page */
@@ -248,11 +290,12 @@
   }
 }
 
+/* outside any @layer, so it wins over every Tailwind class without !important */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 }

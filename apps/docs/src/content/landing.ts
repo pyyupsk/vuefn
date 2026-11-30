@@ -5,10 +5,9 @@ export type Where = 'worker' | 'both' | 'browser';
 export type HeroFile = Readonly<{
   id: string;
   label: string;
-  /** Where the file sits in the editor's file tree, its name there and an optional tag. */
+  /** The folder and the name of the file in the editor's file tree. */
   folder: string;
   name: string;
-  tag?: string;
   lang: Lang;
   code: string;
   /** 1-based inclusive line ranges and where those lines run. */
@@ -100,7 +99,6 @@ export const HERO_FILES: readonly HeroFile[] = [
     label: '.vuefn/routes/posts/$id.ts',
     folder: 'src/.vuefn/routes/posts',
     name: '$id.ts',
-    tag: 'generated',
     lang: 'ts',
     code: ROUTE_MODULE,
     ranges: [
@@ -114,9 +112,8 @@ export const HERO_FILES: readonly HeroFile[] = [
   {
     id: 'browser',
     label: 'In the browser',
-    folder: 'browser bundle',
-    name: 'getPost',
-    tag: 'built',
+    folder: 'dist/client/assets',
+    name: '$id.js',
     lang: 'ts',
     code: `// what the browser bundle keeps of getPost, simplified
 export const getPost = createServerFn().handler(

@@ -4,7 +4,7 @@ import { slugOf } from '#utils/docs.ts';
 import type { Heading } from '#utils/docs.ts';
 import { MANAGERS, forManager, hasNpmCommand } from '#utils/package-manager.ts';
 
-import { load } from './highlight.ts';
+import { load, noBackground } from './highlight.ts';
 
 type Markdown = Parameters<NonNullable<Options['markdownSetup']>>[0];
 
@@ -70,6 +70,7 @@ export async function setupMarkdown(md: Markdown) {
     highlighter.codeToHtml(code.trimEnd(), {
       lang: langs.includes(lang) ? lang : 'text',
       theme: 'vuefn-light',
+      transformers: [noBackground],
     });
   md.options.highlight = highlight;
   md.use(headings);

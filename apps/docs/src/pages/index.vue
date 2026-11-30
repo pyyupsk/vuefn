@@ -9,7 +9,9 @@ import { highlight } from '@/lib/highlight';
 // prerendering bakes the result into the HTML, so Shiki never reaches the browser
 export const getCode = createServerFn().handler(async () => ({
   hero: await Promise.all(
-    HERO_FILES.map((file) => highlight(file.code, file.lang, (line) => whereOf(file, line))),
+    HERO_FILES.map((file) =>
+      highlight(file.code, file.lang, (line) => whereOf(file, line), 'dark-plus'),
+    ),
   ),
   templates: await Promise.all(
     TEMPLATES.map((template) => highlight(template.code, template.lang)),

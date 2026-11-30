@@ -2,8 +2,9 @@ import bash from '@shikijs/langs/shellscript';
 import ts from '@shikijs/langs/typescript';
 import vue from '@shikijs/langs/vue';
 import { createHighlighterCore } from 'shiki/core';
-import type { HighlighterCore, ThemeRegistration } from 'shiki/core';
+import type { HighlighterCore, ShikiTransformer, ThemeRegistration } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import darkPlus from 'shiki/themes/dark-plus.mjs';
 
 const theme: ThemeRegistration = {
   name: 'vuefn-dark',
@@ -57,9 +58,18 @@ const light: ThemeRegistration = {
 
 let highlighter: Promise<HighlighterCore> | undefined;
 
+/** Drops the theme's background from each block, so the block shows the ground of the box around it. */
+export const noBackground: ShikiTransformer = {
+  pre(node) {
+    const style = node.properties.style;
+    if (typeof style === 'string')
+      node.properties.style = style.replace(/background-color:[^;]*;?/, '');
+  },
+};
+
 export function load() {
   highlighter ??= createHighlighterCore({
-    themes: [theme, light],
+    themes: [theme, light, darkPlus],
     langs: [vue, ts, bash],
     engine: createJavaScriptRegexEngine(),
   });
@@ -69,19 +79,27 @@ export function load() {
 export type Lang = 'vue' | 'ts' | 'bash';
 
 /** Highlights code as HTML lines. `lineData` returns a data attribute value for a 1-based line. */
-export async function highlight(code: string, lang: Lang, lineData?: (line: number) => string) {
+export async function highlight(
+  code: string,
+  lang: Lang,
+  lineData?: (line: number) => string,
+  themeName: 'vuefn-dark' | 'dark-plus' = 'vuefn-dark',
+) {
   return (await load()).codeToHtml(code.trimEnd(), {
     lang,
-    theme: 'vuefn-dark',
-    transformers: lineData
-      ? [
-          {
-            line(node, line) {
-              const value = lineData(line);
-              if (value) node.properties['data-where'] = value;
-            },
-          },
-        ]
-      : [],
+    theme: themeName,
+    transformers: [
+      noBackground,
+      ...(lineData
+        ? [
+            {
+              line(node, line) {
+                const value = lineData(line);
+                if (value) node.properties['data-where'] = value;
+              },
+            } satisfies ShikiTransformer,
+          ]
+        : []),
+    ],
   });
 }

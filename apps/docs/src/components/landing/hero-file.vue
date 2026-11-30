@@ -1,25 +1,67 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 
+import Codicon from '@/components/landing/codicon.vue';
+import FileIcon from '@/components/landing/file-icon.vue';
+import type { CodiconName } from '@/content/codicons';
 import type { HeroFile, Where } from '@/content/landing';
 
 const props = defineProps<{ files: readonly HeroFile[]; html: readonly string[] }>();
 
 const active = ref(0);
 const hovered = ref<Where | ''>('');
+const cursor = ref(1);
 const file = computed(() => props.files[active.value]);
 const readout = computed(() =>
   hovered.value ? file.value?.says[hovered.value] : 'Point at a line to see where it runs.',
 );
+const LANGUAGES: Record<string, string> = { vue: 'Vue', ts: 'TypeScript', js: 'JavaScript' };
+const language = computed(() => LANGUAGES[file.value?.name.split('.').pop() ?? '']);
+
+const ACTIVITY: readonly CodiconName[] = [
+  'files',
+  'search',
+  'source-control',
+  'debug-alt',
+  'extensions',
+];
+
+// the explorer as VS Code shows it with compact folders; .vuefn and dist are git-ignored, so they are dimmed
+type Row = Readonly<{
+  depth: number;
+  name: string;
+  folder?: boolean;
+  ignored?: boolean;
+  file?: string;
+}>;
+const TREE: readonly Row[] = [
+  { depth: 0, name: 'dist/client/assets', folder: true, ignored: true },
+  { depth: 1, name: '$id.js', file: 'browser', ignored: true },
+  { depth: 0, name: 'src', folder: true },
+  { depth: 1, name: '.vuefn/routes/posts', folder: true, ignored: true },
+  { depth: 2, name: '$id.ts', file: 'route', ignored: true },
+  { depth: 1, name: 'pages/posts', folder: true },
+  { depth: 2, name: '$id.vue', file: 'page' },
+  { depth: 0, name: 'package.json' },
+  { depth: 0, name: 'vite.config.ts' },
+  { depth: 0, name: 'wrangler.jsonc' },
+];
 
 function pick(index: number) {
   active.value = index;
   hovered.value = '';
+  cursor.value = 1;
+}
+
+function pickId(id: string | undefined) {
+  const index = props.files.findIndex((item) => item.id === id);
+  if (index >= 0) pick(index);
 }
 
 function onPoint(event: PointerEvent) {
   const line = (event.target as Element | null)?.closest<HTMLElement>('.line');
   hovered.value = (line?.dataset.where as Where | undefined) ?? '';
+  if (line) cursor.value = [...(line.parentElement?.children ?? [])].indexOf(line) + 1;
 }
 
 async function onKey(event: KeyboardEvent) {
@@ -36,68 +78,188 @@ async function onKey(event: KeyboardEvent) {
 
 <template>
   <figure
-    class="w-full min-w-0 overflow-hidden rounded-2xl bg-code text-code-foreground shadow-2xl shadow-foreground/15"
+    class="w-full min-w-0 overflow-hidden rounded-xl border border-ide-border bg-ide-editor font-ide text-snippet text-ide-foreground shadow-2xl shadow-foreground/20"
     :data-hover="hovered"
   >
-    <div class="flex h-10 items-center gap-1.5 border-b border-code-border bg-code-header px-4">
-      <i v-for="dot in 3" :key="dot" class="size-2.5 rounded-full bg-code-border" />
-      <span class="ml-3 font-mono text-xs text-code-muted-foreground">{{ file?.label }}</span>
-    </div>
-    <div class="md:grid md:grid-cols-editor">
-      <div
-        class="flex gap-1 overflow-x-auto border-b border-code-border p-2 md:flex-col md:border-r md:border-b-0 md:p-3"
-        role="tablist"
-        aria-label="Files"
-        aria-orientation="vertical"
-        @keydown="onKey"
-      >
-        <template v-for="(item, index) in files" :key="item.id">
-          <span
-            class="hidden px-2 pt-2 pb-1 font-mono text-xs text-code-muted-foreground first:pt-0 md:block"
-            >{{ item.folder }}</span
-          >
-          <button
-            :id="`tab-${item.id}`"
-            type="button"
-            role="tab"
-            :aria-label="item.label"
-            :aria-selected="index === active"
-            :aria-controls="`panel-${item.id}`"
-            :tabindex="index === active ? 0 : -1"
-            class="flex flex-none cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 font-mono text-xs whitespace-nowrap text-code-muted-foreground transition-colors hover:text-code-active-foreground aria-selected:bg-code-border aria-selected:text-code-active-foreground md:pl-4"
-            @click="pick(index)"
-          >
-            {{ item.name }}
-            <span
-              v-if="item.tag"
-              class="rounded-full border border-code-border px-1.5 font-sans text-tag text-code-muted-foreground"
-              >{{ item.tag }}</span
-            >
-          </button>
-        </template>
-      </div>
-      <div
-        :id="`panel-${file?.id}`"
-        class="code-lines h-90 overflow-auto py-3 font-mono text-xs leading-6 lg:h-110"
-        role="tabpanel"
-        tabindex="0"
-        :aria-labelledby="`tab-${file?.id}`"
-        @pointerover="onPoint"
-        @pointerleave="hovered = ''"
-        v-html="html[active]"
-      />
-    </div>
-    <figcaption
-      class="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-code-border px-4 py-2.5 text-xs text-code-muted-foreground"
-    >
-      <span aria-live="polite">{{ readout }}</span>
-      <span class="inline-flex flex-none items-center gap-1.5">
-        <i class="size-2 rounded-full bg-worker" />Worker
-        <i class="ml-2 size-2 rounded-full bg-browser" />Browser
-        <i class="ml-2 flex size-2 overflow-hidden rounded-full"
-          ><i class="w-1/2 bg-worker" /><i class="w-1/2 bg-browser" /></i
-        >Both
+    <div class="relative flex h-9 items-center border-b border-ide-border bg-ide-chrome px-3.5">
+      <span class="flex gap-2" aria-hidden="true">
+        <i class="size-3 rounded-full bg-[#ff5f57]" />
+        <i class="size-3 rounded-full bg-[#febc2e]" />
+        <i class="size-3 rounded-full bg-[#28c840]" />
       </span>
+      <span
+        class="absolute left-1/2 hidden h-6 w-2/5 max-w-md -translate-x-1/2 items-center justify-center gap-1.5 rounded-md border border-ide-border bg-ide-input text-xs text-ide-muted sm:flex"
+        aria-hidden="true"
+        ><Codicon name="search" class="size-3.5" />vuefn</span
+      >
+    </div>
+
+    <div class="flex">
+      <div
+        class="hidden w-12 flex-none flex-col items-center justify-between border-r border-ide-border bg-ide-chrome md:flex"
+        aria-hidden="true"
+      >
+        <span class="flex flex-col">
+          <span
+            v-for="icon in ACTIVITY"
+            :key="icon"
+            class="grid size-12 place-items-center border-l-2"
+            :class="
+              icon === 'files'
+                ? 'border-ide-accent text-ide-active'
+                : 'border-transparent text-ide-icon'
+            "
+            ><Codicon :name="icon" class="size-6"
+          /></span>
+        </span>
+        <span class="flex flex-col text-ide-icon">
+          <span class="grid size-12 place-items-center"
+            ><Codicon name="account" class="size-6"
+          /></span>
+          <span class="grid size-12 place-items-center"
+            ><Codicon name="settings-gear" class="size-6"
+          /></span>
+        </span>
+      </div>
+
+      <div
+        class="hidden w-56 flex-none border-r border-ide-border bg-ide-chrome lg:block"
+        aria-hidden="true"
+      >
+        <p class="flex h-9 items-center justify-between pr-2 pl-5 text-[11px]">
+          EXPLORER<Codicon name="ellipsis" class="size-4" />
+        </p>
+        <p class="flex h-5.5 items-center gap-0.5 pl-0.5 text-[11px] font-bold">
+          <Codicon name="chevron-down" class="size-4" />VUEFN
+        </p>
+        <div
+          v-for="row in TREE"
+          :key="row.name + row.depth"
+          class="flex h-5.5 items-center gap-1.5 pr-2 whitespace-nowrap"
+          :class="[
+            row.file === file?.id ? 'bg-ide-selection' : '',
+            row.file && row.file !== file?.id ? 'cursor-pointer hover:bg-ide-hover' : '',
+            row.ignored ? 'text-ide-ignored' : '',
+          ]"
+          :style="{ paddingLeft: `${row.depth * 8 + (row.folder ? 4 : 24)}px` }"
+          @click="pickId(row.file)"
+        >
+          <Codicon v-if="row.folder" name="chevron-down" class="-mr-1 size-4" />
+          <FileIcon :name="row.name" :folder="row.folder" />
+          <span class="truncate">{{ row.name }}</span>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex h-9 items-stretch bg-ide-chrome">
+          <div
+            class="flex min-w-0 overflow-x-auto"
+            role="tablist"
+            aria-label="Files"
+            @keydown="onKey"
+          >
+            <button
+              v-for="(item, index) in files"
+              :id="`tab-${item.id}`"
+              :key="item.id"
+              type="button"
+              role="tab"
+              :aria-label="item.label"
+              :aria-selected="index === active"
+              :aria-controls="`panel-${item.id}`"
+              :tabindex="index === active ? 0 : -1"
+              class="group flex flex-none cursor-pointer items-center gap-1.5 border-t border-r border-r-ide-border pr-2 pl-3 whitespace-nowrap"
+              :class="
+                index === active
+                  ? 'border-t-ide-accent bg-ide-editor text-white'
+                  : 'border-b border-t-transparent border-b-ide-border text-ide-muted'
+              "
+              @click="pick(index)"
+            >
+              <FileIcon :name="item.name" />
+              {{ item.name }}
+              <Codicon
+                name="close"
+                class="size-4 rounded"
+                :class="index === active ? '' : 'opacity-0 group-hover:opacity-100'"
+              />
+            </button>
+          </div>
+          <span
+            class="hidden flex-1 items-center justify-end gap-3 border-b border-ide-border pr-3 text-ide-icon sm:flex"
+            aria-hidden="true"
+          >
+            <Codicon name="split-horizontal" class="size-4" />
+            <Codicon name="ellipsis" class="size-4" />
+          </span>
+        </div>
+
+        <p
+          class="flex h-5.5 items-center gap-0.5 overflow-hidden px-3 whitespace-nowrap text-ide-breadcrumb"
+          aria-hidden="true"
+        >
+          <template v-for="part in file?.folder.split('/')" :key="part">
+            {{ part }}<Codicon name="chevron-right" class="size-4" />
+          </template>
+          <FileIcon :name="file?.name ?? ''" class="mr-1" />{{ file?.name }}
+        </p>
+
+        <div class="flex min-h-0">
+          <div
+            :id="`panel-${file?.id}`"
+            class="code-lines h-90 min-w-0 flex-1 overflow-auto font-ide-mono text-snippet leading-5 lg:h-110"
+            role="tabpanel"
+            tabindex="0"
+            :aria-labelledby="`tab-${file?.id}`"
+            @pointerover="onPoint"
+            @pointerleave="hovered = ''"
+            v-html="html[active]"
+          />
+          <div
+            class="code-minimap pointer-events-none hidden h-110 w-16 flex-none overflow-hidden lg:block"
+            aria-hidden="true"
+            v-html="html[active]"
+          />
+        </div>
+      </div>
+    </div>
+
+    <figcaption
+      class="flex min-h-6 flex-wrap items-center gap-x-3 border-t border-ide-border bg-ide-chrome pr-3 text-xs"
+    >
+      <span
+        class="flex min-h-6 items-center self-stretch bg-ide-accent px-2.5 text-white"
+        aria-hidden="true"
+        ><Codicon name="remote" class="size-4"
+      /></span>
+      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
+        ><Codicon name="source-control" class="size-3.5" />main</span
+      >
+      <span class="hidden items-center gap-1 sm:flex" aria-hidden="true"
+        ><Codicon name="error" class="size-3.5" />0<Codicon
+          name="warning"
+          class="ml-1 size-3.5"
+        />0</span
+      >
+      <span class="min-w-0 flex-1 py-1 sm:truncate" aria-live="polite">{{ readout }}</span>
+      <span class="hidden gap-3 xl:flex" aria-hidden="true">
+        <span>Ln {{ cursor }}, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span>LF</span
+        ><span>{{ language }}</span>
+      </span>
+      <span class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5"
+          ><i class="size-2 rounded-full bg-worker" />Worker</span
+        >
+        <span class="inline-flex items-center gap-1.5"
+          ><i class="size-2 rounded-full bg-browser" />Browser</span
+        >
+        <span class="inline-flex items-center gap-1.5"
+          ><i class="flex size-2 overflow-hidden rounded-full"
+            ><i class="w-1/2 bg-worker" /><i class="w-1/2 bg-browser" /></i
+          >Both</span
+        >
+      </span>
+      <Codicon name="bell" class="hidden size-3.5 sm:block" />
     </figcaption>
   </figure>
 </template>
