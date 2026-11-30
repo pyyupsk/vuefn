@@ -27,7 +27,7 @@ function templateOf(filename) {
   // vue sits next to the app, not at the repo root
   const { parse, babelParse, walk } = createRequire(filename)('vue/compiler-sfc');
   const ast = parse(source).descriptor.template?.ast;
-  const parts = { classes: [], dynamic: [], styles: [], ui: new Set() };
+  const parts = { classes: [], dynamic: [], styles: [], ui: new Set(), mixed: [] };
 
   // components/ui/* is the shared kit; its files restyle themselves
   if (!/[\\/]components[\\/]ui[\\/]/.test(filename)) {
@@ -59,7 +59,8 @@ function templateOf(filename) {
     });
   };
 
-  const visit = (node) => {
+  // the formatter leaves everything inside <pre> as written
+  const visit = (node, inPre = false) => {
     for (const prop of node.props ?? []) {
       const line = prop.loc.start.line;
 
@@ -82,7 +83,40 @@ function templateOf(filename) {
       }
     }
 
-    (node.children ?? []).forEach(visit);
+    const children = node.children ?? [];
+
+    // a flex or grid box drops the spaces at the edges of its text items
+    const staticClass =
+      node.props?.find((p) => p.type === 6 && p.name === 'class')?.value?.content ?? '';
+    const box = /(^|\s)(inline-)?(flex|grid)(\s|$)/.test(staticClass);
+
+    const pre = inPre || node.tag === 'pre';
+
+    if (!pre && !box) {
+      const inline = children.filter(
+        (c) =>
+          c.type === 5 || (c.type === 2 && c.content.trim()) || (c.type === 1 && c.tag !== 'br'),
+      );
+
+      for (let index = 1; index < inline.length; index++) {
+        const before = inline[index - 1];
+        const after = inline[index];
+        const gap = source.slice(before.loc.end.offset, after.loc.start.offset);
+        const edge = source[before.loc.end.offset - 1] + source[after.loc.start.offset];
+        const element = before.type === 1 || after.type === 1;
+
+        // touching: the formatter may break the line there, and the break becomes a space
+        const touching = element && gap === '' && !/\s/.test(edge);
+        // a space between two elements on one line: a break there makes Vue drop it
+        const spaced = before.type === 1 && after.type === 1 && /^[ \t]+$/.test(gap);
+
+        if (touching || spaced) {
+          parts.mixed.push({ line: after.loc.start.line, token: spaced ? 'drop' : 'add' });
+        }
+      }
+    }
+
+    children.forEach((child) => visit(child, pre));
   };
 
   if (ast) {
@@ -180,6 +214,11 @@ export default {
       '{{where}}: "{{token}}" restyles a components/ui part; add a prop or variant there instead.',
       (parts) =>
         tokens(parts).filter(({ tag, utility }) => parts.ui.has(tag) && !LAYOUT.test(utility)),
+    ),
+    'no-bare-text': rule(
+      'Keep the spaces around inline elements safe from the formatter.',
+      "{{where}}: formatting can {{token}} a space here; wrap the text in a <span>, or write the space as {{ ' ' }}.",
+      (parts) => parts.mixed,
     ),
     'require-static-classes': rule(
       'Write whole class names.',

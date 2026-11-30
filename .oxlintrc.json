@@ -225,7 +225,8 @@
         "vue-classes/no-raw-colors": "error",
         "vue-classes/no-inline-styles": "error",
         "vue-classes/require-static-classes": "error",
-        "vue-classes/no-restyle": "error"
+        "vue-classes/no-restyle": "error",
+        "vue-classes/no-bare-text": "error"
       }
     }
   ],
