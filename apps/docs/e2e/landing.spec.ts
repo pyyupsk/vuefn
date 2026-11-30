@@ -93,8 +93,8 @@ test('shows every command in the chosen package manager', async ({ page }) => {
     .getByRole('button', { name: 'pnpm', exact: true })
     .click();
   await expect(page.getByText('pnpm create vuefn --template minimal')).toBeVisible();
-  await expect(page.getByText('$ pnpm create vuefn', { exact: false })).toBeVisible();
-  await expect(page.getByText('pnpm create vuefn', { exact: true })).toBeVisible();
+  await expect(page.locator('pre', { hasText: '$ pnpm create vuefn' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy pnpm create vuefn' })).toBeVisible();
   await page.reload({ waitUntil: 'networkidle' });
   await expect(pnpm).toHaveCount(3);
   await Promise.all(

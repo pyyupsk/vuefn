@@ -7,15 +7,29 @@ defineProps<{ steps: readonly { title: string; text: string; screen: string }[] 
 
 const { manager } = useManager();
 
-/** The screen with each command, after a prompt or an indent, in the chosen package manager. */
+// the ANSI colours of @clack/prompts, from the marks in CLI_STEPS
+const STYLES: Record<string, string> = {
+  g: 'text-code-muted-foreground',
+  c: 'text-cyan-400',
+  G: 'text-brand-400',
+  d: 'opacity-60',
+  i: 'bg-code-foreground text-code',
+};
+
+/** The screen as styled parts, with each command, after a prompt or an indent, in the chosen package manager. */
 function screenFor(screen: string) {
-  return screen
-    .split('\n')
-    .map((text) => {
-      const [, lead = '', command = ''] = /^(\$ |\s*)(.*)$/.exec(text) ?? [];
-      return lead + forManager(command, manager.value);
-    })
-    .join('\n');
+  return screen.split('\n').map((text) => {
+    const [, lead = '', command = ''] = /^(\$ |\s*)(.*)$/.exec(text) ?? [];
+    const parts = forManager(command, manager.value)
+      .split(/(\{\w\|[^}]*\})/)
+      .filter(Boolean)
+      .map((part) => {
+        const [, style = '', inner = part] = /^\{(\w)\|(.*)\}$/.exec(part) ?? [];
+        return { text: inner, class: STYLES[style] ?? '' };
+      });
+    parts.unshift({ text: lead, class: lead === '$ ' ? (STYLES.g ?? '') : '' });
+    return parts;
+  });
 }
 </script>
 
@@ -40,7 +54,7 @@ function screenFor(screen: string) {
         <p class="mt-2 pl-10 text-muted-foreground">{{ step.text }}</p>
         <pre
           class="mt-5 flex-1 overflow-x-auto rounded-2xl bg-code px-5 py-4 font-mono text-xs leading-6 text-code-foreground"
-          >{{ screenFor(step.screen) }}</pre>
+        ><template v-for="(line, row) in screenFor(step.screen)" :key="row"><span v-for="(part, col) in line" :key="col" :class="part.class">{{ part.text }}</span>{{ row < step.screen.split('\n').length - 1 ? '\n' : '' }}</template></pre>
       </li>
     </ol>
   </div>

@@ -43,3 +43,7 @@ it('leaves npm blocks and other shells alone', () => {
   expect(hasNpmCommand('npm install')).toBe(true);
   expect(hasNpmCommand('git init\ncd app')).toBe(false);
 });
+
+it('rewrites the short npm i that create-vuefn prints', () => {
+  expect(forManager('npm i', 'bun')).toBe('bun install');
+});

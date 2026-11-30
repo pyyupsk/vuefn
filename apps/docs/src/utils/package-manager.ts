@@ -19,7 +19,7 @@ function line(text: string, manager: Manager) {
     // only npm needs `--` to pass options on to the create package
     return `${manager} create ${pkg}${rest.replace(/ -- /, ' ')}`;
   }
-  const install = /^npm install( .+)?$/.exec(text);
+  const install = /^npm (?:install|i)( .+)?$/.exec(text);
   if (install) {
     const args = install[1]?.trim().split(' ') ?? [];
     return resolve(manager, args.length ? 'add' : 'install', args) ?? text;

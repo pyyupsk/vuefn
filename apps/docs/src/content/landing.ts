@@ -209,46 +209,52 @@ export const TEMPLATES: readonly Template[] = [
   },
 ];
 
+/**
+ * What create-vuefn prints at each step, from a real run in a terminal.
+ * `{style|text}` marks the colours of @clack/prompts: g gray, c cyan, G green, d dim, i the cursor.
+ */
 export const CLI_STEPS = [
   {
     title: 'Run one command.',
     text: 'The CLI asks for a folder. In CI, pass the folder as an argument and nothing is asked.',
     screen: `$ npm create vuefn@latest
 
-┌  create-vuefn
-│
-◆  Project directory
-│  my-app
-└`,
+{g|┌}  create-vuefn
+{g|│}
+{c|◆}  Project directory
+{c|│}  {i|m}{d|y-app}
+{c|└}`,
   },
   {
     title: 'Then pick a template.',
     text: 'minimal, tailwind or d1. It asks before it writes into a folder that has files.',
-    screen: `┌  create-vuefn
-│
-◇  Project directory
-│  blog
-│
-◆  Template
-│  ● Minimal (one page)
-│  ○ Tailwind
-│  ○ D1
-└`,
+    screen: `{g|┌}  create-vuefn
+{g|│}
+{G|◇}  Project directory
+{g|│}  {d|blog}
+{g|│}
+{c|◆}  Template
+{c|│}  {G|●} Minimal {d|(one page)}
+{c|│}  {d|○} {d|Tailwind}
+{c|│}  {d|○} {d|D1}
+{c|│}  {d|↑/↓} to navigate • {d|Enter:} confirm
+{c|└}`,
   },
   {
     title: 'Then start Vite.',
     text: 'The next steps use the package manager you ran it with: npm, pnpm, Yarn, Bun or Deno.',
-    screen: `◇  Install dependencies?
-│  Yes
-│
-◆  Created blog.
-│
-└  Next steps:
-     cd 'blog'
-     npm run dev
-
-$ npm run dev
-  Local:   http://localhost:3000/`,
+    screen: `{G|◇}  Install dependencies?
+{g|│}  {d|No}
+{g|│}
+{G|◇}  Initialize a git repository?
+{g|│}  {d|No}
+{g|│}
+{G|◆}  Created blog.
+{g|│}
+{g|└}  Next steps:
+  cd 'blog'
+  npm i
+  npm run dev`,
   },
 ] as const;
 
