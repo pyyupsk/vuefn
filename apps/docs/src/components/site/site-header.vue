@@ -31,7 +31,7 @@ defineProps<{ current?: 'docs' }>();
       </nav>
       <SiteSearch class="ml-auto" />
       <Link
-        class="hidden h-9 items-center rounded-full bg-primary sm:inline-flex px-4 text-sm font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98"
+        class="hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-brand-700 active:scale-98 sm:inline-flex"
         to="/docs/$slug"
         :params="{ slug: 'quick-start' }"
         >Get started</Link

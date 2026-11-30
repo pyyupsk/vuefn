@@ -111,7 +111,7 @@ const code = route.useLoaderData();
       <div class="mx-auto max-w-page px-margin py-section">
         <h2
           id="flow-h"
-          class="max-w-3xl text-section text-balance leading-tight font-semibold tracking-display"
+          class="max-w-3xl text-section leading-tight font-semibold tracking-display text-balance"
         >
           You write one file. TanStack Start gets a normal route.
         </h2>

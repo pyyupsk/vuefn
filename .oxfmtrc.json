@@ -1,9 +1,14 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
-  "sortImports": {},
+  "sortImports": {
+    "internalPattern": ["@/", "#"]
+  },
   "sortPackageJson": {
     "sortScripts": true
   },
-  "ignorePatterns": ["**/bun.lock", "**/.vuefn/**", "**/routeTree.gen.ts", "**/.wrangler/**"]
+  "ignorePatterns": ["**/bun.lock", "**/.vuefn/**", "**/routeTree.gen.ts", "**/.wrangler/**"],
+  "sortTailwindcss": {
+    "stylesheet": "apps/docs/src/styles/app.css"
+  }
 }

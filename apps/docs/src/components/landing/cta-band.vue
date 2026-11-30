@@ -44,7 +44,7 @@ const { manager } = useManager();
         </p>
         <h2
           id="cta-h"
-          class="mt-6 max-w-xl text-section text-balance leading-tight font-semibold tracking-display"
+          class="mt-6 max-w-xl text-section leading-tight font-semibold tracking-display text-balance"
         >
           Start with a side project, and open an issue when something breaks.
         </h2>
