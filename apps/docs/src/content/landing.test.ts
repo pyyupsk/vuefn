@@ -20,6 +20,7 @@ it('shows the route module that vuefn writes for the hero page', () => {
 it('marks only lines that exist in each hero file', () => {
   for (const file of HERO_FILES) {
     const lines = file.code.trimEnd().split('\n').length;
+
     for (const [from, to, where] of file.ranges) {
       expect(from, file.id).toBeGreaterThan(0);
       expect(to, file.id).toBeLessThanOrEqual(lines);
@@ -30,6 +31,7 @@ it('marks only lines that exist in each hero file', () => {
 
 it('shows each template of the CLI with code that it still holds', () => {
   expect(TEMPLATES.map((template) => template.name)).toEqual(TEMPLATE_NAMES);
+
   for (const template of TEMPLATES) {
     const [main] = template.files.find(([, , isMain]) => isMain) ?? [];
     const file = new URL(

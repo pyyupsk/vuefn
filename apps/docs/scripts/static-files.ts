@@ -15,6 +15,7 @@ const pages = PAGES.map((page) => {
   );
   const markdown = pageMarkdown(page, source);
   writeFileSync(new URL(`docs/${page.slug}.md`, out), markdown);
+
   return markdown;
 });
 writeFileSync(new URL('llms.txt', out), llmsIndex(DOCS, SITE_URL));

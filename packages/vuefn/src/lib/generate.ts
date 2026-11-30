@@ -20,24 +20,32 @@ export async function generateRoutes(
   const pages = await readPages(root, join(src, PAGES_DIR), router);
   const routes: RouteFiles = new Map();
   const warnings: string[] = [];
+
   for (const [page, { path, layout }] of pages) {
     const target = routeFileFor(src, page);
     const source = readFileSync(page, 'utf8');
+
     // an editor writes the file empty before it writes the new text
     if (source.trim() === '') {
       continue;
     }
+
     const code = routeModule(source, page, target, path);
+
     if (!existsSync(target) || readFileSync(target, 'utf8') !== code) {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, code);
     }
+
     if (layout && !/<Outlet[\s/>]/.test(source)) {
       warnings.push(`${page}: this route renders child routes, so its template needs <Outlet />`);
     }
+
     routes.set(page, target);
   }
+
   removeStale(join(src, ROUTES_DIR), new Set(routes.values()));
+
   return { routes, warnings };
 }
 
@@ -45,8 +53,10 @@ function removeStale(routesDir: string, keep: Set<string>): void {
   if (!existsSync(routesDir)) {
     return;
   }
+
   for (const name of readdirSync(routesDir, { recursive: true, encoding: 'utf8' })) {
     const file = join(routesDir, name);
+
     if (file.endsWith('.ts') && !keep.has(file)) {
       rmSync(file, { force: true });
     }

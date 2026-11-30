@@ -86,6 +86,7 @@ export function defineRoute<
   TMiddlewares,
   THandlers
 >;
+
 export function defineRoute(path: string): never {
   throw new Error(
     `vuefn: defineRoute('${path}') only works in src/pages/*.vue with the vuefn() plugin`,

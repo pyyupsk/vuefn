@@ -25,9 +25,11 @@ function screenFor(screen: string) {
       .filter(Boolean)
       .map((part) => {
         const [, style = '', inner = part] = /^\{(\w)\|(.*)\}$/.exec(part) ?? [];
+
         return { text: inner, class: STYLES[style] ?? '' };
       });
     parts.unshift({ text: lead, class: lead === '$ ' ? (STYLES.g ?? '') : '' });
+
     return parts;
   });
 }

@@ -5,9 +5,11 @@ type Manager = NonNullable<ReturnType<typeof getUserAgent>>;
 
 function command(manager: Manager, action: 'install' | 'run', args: string[] = []) {
   const resolved = resolveCommand(manager, action, args);
+
   if (!resolved) {
     throw new Error(`No ${action} command for ${manager}.`);
   }
+
   return resolved;
 }
 
@@ -24,5 +26,6 @@ export function getNextSteps(setup: readonly string[], installed = false) {
     ...setup.map((script) => command(agent, 'run', [script])),
     command(agent, 'run', ['dev']),
   ];
+
   return steps.map((step) => `  ${[step.command, ...step.args].join(' ')}`).join('\n');
 }

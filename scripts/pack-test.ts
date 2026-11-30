@@ -10,6 +10,7 @@ import { TEMPLATE_NAMES } from '../packages/create/src/utils/templates';
 
 const pkg = join(import.meta.dir, '..', 'packages', 'vuefn');
 const dir = await mkdtemp(join(tmpdir(), 'vuefn-pack-'));
+
 try {
   // npm publish drops a package.json field it rejects (a bin path, for one), and npm pack does not.
   // It warns before it checks the version, so it may still fail on a version that is already out.
@@ -20,9 +21,11 @@ try {
         .quiet()
         .nothrow();
       const warnings = result.stderr.toString();
+
       if (warnings.includes('auto-corrected')) {
         throw new Error(`npm publish would change packages/${name}/package.json:\n${warnings}`);
       }
+
       if (result.exitCode !== 0 && !warnings.includes('cannot publish over')) {
         throw new Error(`npm publish --dry-run failed in packages/${name}:\n${warnings}`);
       }
@@ -57,20 +60,24 @@ if (!vuefn().flat(Infinity).some((p) => p?.name === "vuefn")) throw new Error("v
   console.log(`${tarball}: vuefn and vuefn/vite load on Node ${node}`);
   // the file: install below hides a starter that asks for another core version than the release
   const { version } = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'));
+
   async function testTemplate(template: string) {
     const name = `starter-${template}`;
     await $`npm exec --offline -- create-vuefn ${name} --template ${template}`.cwd(dir);
     const app = join(dir, name);
     const manifest = Bun.file(join(app, 'package.json'));
     const generated = await manifest.json();
+
     if (generated.name !== name) {
       throw new Error(`The ${template} starter has an incorrect name`);
     }
+
     if (generated.dependencies['@vuefn/core'] !== `^${version}`) {
       throw new Error(
         `The ${template} starter wants @vuefn/core ${generated.dependencies['@vuefn/core']}, the packed version is ${version}`,
       );
     }
+
     generated.dependencies['@vuefn/core'] = `file:${join(dir, tarball)}`;
     await Bun.write(manifest, `${JSON.stringify(generated, null, 2)}\n`);
     await $`npm install --no-audit --no-fund`.cwd(app);

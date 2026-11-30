@@ -14,17 +14,22 @@ const installed = new WeakMap<App, Set<Plugin>>();
  */
 export function useAppPlugins(...plugins: Plugin[]): void {
   const app = getCurrentInstance()?.appContext.app;
+
   if (!app) {
     throw new Error('vuefn: call useAppPlugins in the <script setup> of src/pages/__root.vue');
   }
+
   let used = installed.get(app);
+
   if (!used) {
     installed.set(app, (used = new Set()));
   }
+
   for (const plugin of plugins) {
     if (used.has(plugin)) {
       continue;
     }
+
     used.add(plugin);
     app.use(plugin);
   }

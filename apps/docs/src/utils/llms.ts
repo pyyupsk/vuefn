@@ -15,5 +15,6 @@ export function llmsIndex(groups: readonly DocGroup[], siteUrl: string) {
     ...sections,
     `## Optional\n\n- [All docs in one file](${siteUrl}/llms-full.txt)`,
   ].join('\n\n');
+
   return `${text}\n`;
 }

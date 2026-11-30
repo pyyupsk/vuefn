@@ -34,10 +34,13 @@ const vuefn: LanguagePlugin = () => ({
     ) {
       return;
     }
+
     const path = routePathOf(fileName);
+
     if (!path) {
       return;
     }
+
     file.content = withPath(file.content, path);
   },
 });
@@ -49,9 +52,11 @@ function partOf(part: CodePart): string {
 function routePathOf(fileName: string): string | null {
   const file = fileName.replaceAll('\\', '/');
   const at = file.lastIndexOf(`/${PAGES_DIR}/`);
+
   if (at < 0) {
     return null;
   }
+
   // the route file does not exist until the first vite dev or build
   try {
     return routeFilePath(readFileSync(routeFileFor(file.slice(0, at), file), 'utf8'));
@@ -63,24 +68,31 @@ function routePathOf(fileName: string): string | null {
 function withPath(content: CodePart[], path: string): CodePart[] {
   const inserted = `${JSON.stringify(path)}, `;
   const result: CodePart[] = [];
+
   for (const part of content) {
     if (typeof part === 'string' || !part[0].includes('defineRoute')) {
       result.push(part);
       continue;
     }
+
     const [text, source, offset, data] = part;
+
     if (source === undefined || offset === undefined) {
       result.push([text.replaceAll(CALL, () => inserted), source, offset, data]);
       continue;
     }
+
     let seen = 0;
+
     for (const match of text.matchAll(CALL)) {
       const at = (match.index ?? 0) + match[0].length;
       result.push([text.slice(seen, at), source, offset + seen, data], inserted);
       seen = at;
     }
+
     result.push([text.slice(seen), source, offset + seen, data]);
   }
+
   return result;
 }
 

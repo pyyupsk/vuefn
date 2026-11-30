@@ -20,9 +20,11 @@ function segmentRegex(token: Config['indexToken']): RegExp {
   if (typeof token === 'string') {
     return new RegExp(`^(?:${escape(token)})$`);
   }
+
   if (token instanceof RegExp) {
     return new RegExp(`^(?:${token.source})$`, token.flags);
   }
+
   return new RegExp(`^(?:${token.regex})$`, token.flags);
 }
 
@@ -35,6 +37,7 @@ export async function readPages(
   if (!existsSync(pagesDir)) {
     throw new Error(`vuefn: no pages directory at ${pagesDir}`);
   }
+
   const { indexToken, routeToken, routeFilePrefix, routeFileIgnorePrefix, routeFileIgnorePattern } =
     router ?? {};
   const config = getConfig(
@@ -60,6 +63,7 @@ export async function readPages(
         relative(pagesDir, node.fullPath) === '__root.vue' ? null : (node.routePath ?? null),
       ] as const,
   );
+
   return new Map(
     found.map(([page, path]) => [
       page,

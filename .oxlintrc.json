@@ -82,7 +82,8 @@
       }
     ],
     "jsdoc-js/check-param-names": "error",
-    "jsdoc-js/no-types": "error"
+    "jsdoc-js/no-types": "error",
+    "spacing/padding": "error"
   },
   "env": {
     "builtin": true,
@@ -100,7 +101,7 @@
   ],
   "overrides": [
     {
-      "files": ["**/*.config.ts", "packages/vuefn/src/volar.ts"],
+      "files": ["**/*.config.ts", "packages/vuefn/src/volar.ts", "tools/oxlint/**"],
       "rules": {
         "import/no-default-export": "off"
       }
@@ -131,12 +132,20 @@
         "jsdoc/require-param": "off",
         "jsdoc/require-returns": "off"
       }
+    },
+    {
+      "files": ["**/src/**"],
+      "rules": {
+        "filename/single-dash": "error"
+      }
     }
   ],
   "jsPlugins": [
     {
       "name": "jsdoc-js",
       "specifier": "eslint-plugin-jsdoc"
-    }
+    },
+    "./tools/oxlint/single-dash-filename.js",
+    "./tools/oxlint/spacing.js"
   ]
 }

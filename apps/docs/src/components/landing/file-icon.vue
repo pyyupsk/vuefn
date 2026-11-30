@@ -24,7 +24,9 @@ const icon = computed(() => {
   if (props.folder) {
     return FOLDERS[props.name.split('/').pop() ?? ''] ?? 'folder';
   }
+
   const ext = props.name.slice(props.name.lastIndexOf('.') + 1);
+
   return FILE_NAMES[props.name] ?? EXTENSIONS[ext] ?? 'document';
 });
 </script>

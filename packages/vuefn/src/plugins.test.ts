@@ -18,6 +18,7 @@ describe('useAppPlugins', () => {
     const page = defineComponent(() => {
       useAppPlugins(plugin);
       useAppPlugins(plugin);
+
       return () => h('p', String(inject(key)));
     });
     expect(await renderToString(createSSRApp(page))).toContain('installed');

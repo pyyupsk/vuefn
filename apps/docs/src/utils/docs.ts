@@ -29,11 +29,13 @@ export function pageOf(slug: string) {
 
 export function neighborsOf(slug: string) {
   const index = PAGES.findIndex((page) => page.slug === slug);
+
   return { prev: PAGES[index - 1], next: index < 0 ? undefined : PAGES[index + 1] };
 }
 
 /** The page as one Markdown file for llms-full.txt and the Copy page button. */
 export function pageMarkdown(page: { title: string; description: string }, source: string) {
   const body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+
   return `# ${page.title}\n\n> ${page.description}\n\n${body}\n`;
 }

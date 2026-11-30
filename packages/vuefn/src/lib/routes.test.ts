@@ -13,11 +13,13 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 function pages(files: readonly string[]) {
   const dir = join(root, 'pages');
+
   for (const file of files) {
     const page = join(dir, file);
     mkdirSync(dirname(page), { recursive: true });
     writeFileSync(page, '<template><p /></template>');
   }
+
   return dir;
 }
 

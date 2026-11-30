@@ -16,6 +16,7 @@ function headings(md: Markdown) {
       if (token.type !== 'heading_open' || (token.tag !== 'h2' && token.tag !== 'h3')) {
         return;
       }
+
       const text = (state.tokens[index + 1]?.children ?? [])
         .filter((child) => child.type === 'text' || child.type === 'code_inline')
         .map((child) => child.content)
@@ -38,18 +39,23 @@ function card(head: string, body: string) {
 
 function codeBlocks(md: Markdown, highlight: (code: string, lang: string) => string) {
   const fence = md.renderer.rules.fence;
+
   if (!fence) {
     return;
   }
+
   md.renderer.rules.fence = (tokens, index, options, env, self) => {
     const token = tokens[index];
     const [lang = '', ...rest] = (token?.info ?? '').trim().split(/\s+/);
+
     if (token && lang === 'bash' && rest.length === 0 && hasNpmCommand(token.content)) {
       return managerTabs(token.content, highlight);
     }
+
     const title = md.utils.escapeHtml(rest.join(' ') || (lang === 'bash' ? 'Terminal' : lang));
     const wrap = (html: string) => card(`<span>${title}</span>`, html);
     const html = fence(tokens, index, options, env, self);
+
     return typeof html === 'string' ? wrap(html) : (async () => wrap(await html))();
   };
 }
@@ -64,6 +70,7 @@ function managerTabs(code: string, highlight: (code: string, lang: string) => st
     (manager, index) =>
       `<div data-pm-panel="${manager}"${index === 0 ? '' : ' hidden'}>${highlight(forManager(code, manager), 'bash')}</div>`,
   ).join('');
+
   return card(`<span class="pm-tabs">${tabs}</span>`, panels);
 }
 

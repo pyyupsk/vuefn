@@ -16,13 +16,16 @@ async function load() {
   if (pagefind) {
     return pagefind;
   }
+
   try {
     // a full URL, so Vite dev does not add ?import and serve the file as an asset URL
     const url = new URL('/pagefind/pagefind.js', window.location.origin).href;
     pagefind = (await import(/* @vite-ignore */ url)) as Pagefind;
+
     return pagefind;
   } catch {
     status.value = 'missing';
+
     return undefined;
   }
 }
@@ -34,16 +37,21 @@ function open() {
 
 watch(query, async (text) => {
   const search = await load();
+
   if (!search || !text.trim()) {
     results.value = [];
+
     return;
   }
+
   status.value = 'loading';
   const found = await search.search(text);
   const pages = await Promise.all(found.results.slice(0, 8).map((result) => result.data()));
+
   if (text !== query.value) {
     return;
   }
+
   results.value = pages.map((page) => ({
     url: page.url.replace(/\.html$/, ''),
     title: page.meta.title ?? page.url,
@@ -63,6 +71,7 @@ async function go(url = results.value[0]?.url) {
   if (!url) {
     return;
   }
+
   dialog.value?.close();
   await router.navigate({ href: url });
 }

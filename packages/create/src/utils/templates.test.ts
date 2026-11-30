@@ -13,6 +13,7 @@ it('lists every template folder, and only those', () => {
 it('runs only setup scripts that the template has', () => {
   for (const name of TEMPLATE_NAMES) {
     const { scripts } = JSON.parse(readFileSync(new URL(`${name}/package.json`, folder), 'utf8'));
+
     for (const script of TEMPLATES[name].setup) {
       expect(scripts, name).toHaveProperty(script);
     }

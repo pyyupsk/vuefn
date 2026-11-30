@@ -4,5 +4,6 @@ export function cdCommand(directory: string, platform: NodeJS.Platform = process
   if (platform === 'win32') {
     return `cd "${directory}"`;
   }
+
   return `cd '${directory.replaceAll("'", "'\\''")}'`;
 }

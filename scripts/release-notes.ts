@@ -13,14 +13,17 @@ export function firstReleaseNotes(markdown: string, tag: string, dir: string) {
     .filter((section) => section.startsWith('### ') && section.includes('Features'))
     .map((section) => section.trim());
   const source = `##### &nbsp;&nbsp;&nbsp;&nbsp;[View source on GitHub](${REPO}/tree/${tag}/packages/${dir})`;
+
   return `${[...features, source].join('\n\n')}\n`;
 }
 
 if (import.meta.main) {
   const [dir, tag, out = 'notes.md'] = process.argv.slice(2);
+
   if (!dir || !tag) {
     throw new Error('Usage: bun scripts/release-notes.ts <package dir> <tag> [out]');
   }
+
   const name = tag.slice(0, tag.lastIndexOf('@'));
   const previous = git('tag', '--list', `${name}@*`, '--sort=-v:refname')
     .split('\n')
@@ -46,6 +49,7 @@ if (import.meta.main) {
     ],
     { stdio: 'inherit' },
   );
+
   if (!previous) {
     writeFileSync(out, firstReleaseNotes(readFileSync(out, 'utf8'), tag, dir));
   }

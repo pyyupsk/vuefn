@@ -29,6 +29,7 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
       `vuefn: leave out router.routesDirectory, vuefn writes the routes to ${ROUTES_DIR}`,
     );
   }
+
   let root = '';
   let src = '';
   let routes: RouteFiles = new Map();
@@ -36,6 +37,7 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
   const refresh = async () => {
     ({ routes, warnings } = await generateRoutes(root, src, options.router));
   };
+
   return [
     {
       name: 'vuefn',
@@ -54,6 +56,7 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
         if (name !== 'ssr' || config.optimizeDeps?.noDiscovery !== false) {
           return;
         }
+
         // Vite finds vue/server-renderer during the first SSR request and loads a second Vue mid-request
         return { optimizeDeps: { include: ['vue', 'vue/server-renderer'] } };
       },
@@ -73,6 +76,7 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
           if (!normalizePath(file).startsWith(pages) || !file.endsWith('.vue')) {
             return;
           }
+
           clearTimeout(timer);
           timer = setTimeout(() => void run(), 50);
         };
@@ -82,6 +86,7 @@ export function vuefn(options: VuefnOptions = {}): PluginOption {
       },
       transform(code, id) {
         const target = routes.get(id);
+
         if (target) {
           return pageModule(code, id, target);
         }

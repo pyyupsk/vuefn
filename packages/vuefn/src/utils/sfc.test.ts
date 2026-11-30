@@ -13,9 +13,11 @@ function moduleOf(route: string, path: string | null, page = PAGE, target = TARG
 
 function pageOf(source: string) {
   const result = pageModule(source, PAGE, TARGET);
+
   if (!result) {
     throw new Error('no route block');
   }
+
   return result.code;
 }
 

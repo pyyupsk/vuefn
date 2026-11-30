@@ -17,6 +17,7 @@ function plugin() {
   const instance = vuefn({}) as unknown as {
     resolveEmbeddedCode(fileName: string, ir: unknown, file: File): void;
   };
+
   return instance;
 }
 
@@ -27,6 +28,7 @@ function source(path = '/posts/') {
   mkdirSync(dirname(route), { recursive: true });
   writeFileSync(page, '<template><p /></template>');
   writeFileSync(route, `export const Route = createFileRoute(${JSON.stringify(path)})({});`);
+
   return page;
 }
 

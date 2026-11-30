@@ -8,16 +8,20 @@ import { groupOf, pageOf } from '@/utils/docs';
 export const route = defineRoute({
   loader: ({ params }) => {
     const page = pageOf(params.slug);
+
     if (!page) {
       throw notFound();
     }
+
     return { ...page, group: groupOf(page.slug)?.title };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {};
     }
+
     const url = `${SITE_URL}/docs/${loaderData.slug}`;
+
     return {
       meta: [
         { title: `${loaderData.title} · vuefn` },
@@ -80,19 +84,24 @@ async function onArticleClick(event: MouseEvent) {
   const target = event.target as Element | null;
   // links in the Markdown are plain anchors, so internal ones go through the router here
   const anchor = target?.closest<HTMLAnchorElement>('a[href^="/"]');
+
   if (anchor && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) {
     event.preventDefault();
     await router.navigate({ href: anchor.getAttribute('href') ?? '/' });
+
     return;
   }
+
   const button = target?.closest<HTMLButtonElement>('[data-copy]');
   const figure = button?.closest('figure');
   const code = (
     figure?.querySelector('[data-pm-panel]:not([hidden]) pre') ?? figure?.querySelector('pre')
   )?.textContent;
+
   if (!button || typeof code !== 'string') {
     return;
   }
+
   await copy(code, (on) => (button.textContent = on ? 'Copied' : 'Copy'));
 }
 </script>

@@ -12,13 +12,16 @@ const cli = fileURLToPath(new URL('./index.ts', import.meta.url));
 
 async function coreRange() {
   const manifest = new URL('../../vuefn/package.json', import.meta.url);
+
   return `^${JSON.parse(await readFile(manifest, 'utf8')).version}`;
 }
+
 // Windows env names ignore case, so every spelling of the inherited user agent must go first
 function agentEnv(agent?: string) {
   const rest = Object.fromEntries(
     Object.entries(env).filter(([key]) => key.toLowerCase() !== 'npm_config_user_agent'),
   );
+
   return agent === undefined ? rest : { ...rest, npm_config_user_agent: agent };
 }
 
@@ -55,12 +58,14 @@ async function runTerminal(...steps: [string, string][]) {
   child.stdout.on('data', (chunk) => {
     stdout += String(chunk);
     const response = steps[step];
+
     if (response && stdout.includes(response[0])) {
       step++;
       child.stdin.write(response[1]);
     }
   });
   const [status] = await once(child, 'close');
+
   return { status, stdout };
 }
 

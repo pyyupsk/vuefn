@@ -5,6 +5,7 @@ export async function copy(text: string, show: (copied: boolean) => void) {
   } catch {
     return;
   }
+
   show(true);
   setTimeout(() => show(false), 1400);
 }
