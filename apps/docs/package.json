@@ -23,7 +23,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.1",
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@playwright/test": "^1.65.1",
     "@pyyupsk/vite-fonts": "^0.4.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -33,7 +33,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unplugin-vue-markdown": "^32.1.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-pagefind": "^1.1.2",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.166.0"
