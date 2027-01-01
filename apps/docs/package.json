@@ -15,27 +15,27 @@
     "typecheck": "vite build --logLevel error && vue-tsc --noEmit"
   },
   "dependencies": {
-    "@shikijs/langs": "^4.6.0",
+    "@shikijs/langs": "^4.8.3",
     "@tanstack/vue-router": "^1.170.42",
     "@tanstack/vue-start": "^1.170.0",
     "@vuefn/core": "workspace:*",
-    "shiki": "^4.6.0",
-    "vue": "^3.5.46"
+    "shiki": "^4.8.3",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.1",
-    "@playwright/test": "^1.65.1",
-    "@pyyupsk/vite-fonts": "^0.4.2",
+    "@playwright/test": "^1.66.1",
+    "@pyyupsk/vite-fonts": "^0.5.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-vue": "^6.0.11",
-    "package-manager-detector": "^1.9.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "package-manager-detector": "^1.11.0",
     "pagefind": "^1.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unplugin-vue-markdown": "^32.1.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.6",
     "vite-plugin-pagefind": "^1.1.2",
-    "vue-tsc": "^3.3.14",
-    "wrangler": "^4.166.0"
+    "vue-tsc": "^3.4.5",
+    "wrangler": "^4.177.0"
   }
 }

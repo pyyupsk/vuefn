@@ -35,13 +35,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
-    "package-manager-detector": "^1.9.0"
+    "@clack/prompts": "^1.9.1",
+    "package-manager-detector": "^1.11.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.7",
+    "tsdown": "^0.23.13",
     "typescript": "^6.0.3"
   },
   "engines": {
