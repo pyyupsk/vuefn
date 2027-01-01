@@ -21,15 +21,15 @@
     "version": "changeset version && bun scripts/sync-template.ts && bun install"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
-    "eslint-plugin-jsdoc": "^65.5.2",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2008",
-    "vitest": "^5.1.1"
+    "@changesets/cli": "^3.2.0",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint-plugin-jsdoc": "^65.10.4",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "vitest": "^5.1.2"
   },
   "packageManager": "bun@1.4.5"
 }
